@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en" data-sdg="green">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nurain Umairah | Student e-Portfolio</title>
+<meta name="description" content="Student e-Portfolio of Nurain Umairah: labs, projects, reflection, skills and resources. Featuring ShareHub, a neighbourhood sharing app for SDG 12.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* SDG 12 uses the green theme to match the ShareHub app: calm sage base + sunny, friendly accents. */
+:root{
+  --primary:#3f7a52;--primary-dark:#2c5a3b;--tint:#eef4ec;
+  --bg:#f6f9f3;--surface:#fcfdfb;--text:#2a332d;--muted:#5d6b61;--border:#dce6da;
+  --radius:18px;--shadow:0 2px 10px rgba(40,60,45,.07);
+  --nav-bg:#e6f1e6;--nav-ink:#2c5a3b;--nav-hover:rgba(44,90,59,.12);--on-primary:#ffffff;
+  --hero-from:#e0f0e3;--hero-to:#fff4cf;
+  /* ShareHub category colours: container / text (same pairs as the app) */
+  --mint:#dff1e2;--mint-ink:#134e2b;
+  --blue:#dceeff;--blue-ink:#0b466e;
+  --yellow:#fff5c9;--yellow-ink:#5c4800;
+  --lav:#ede4ff;--lav-ink:#3e2278;
+  --peach:#ffe6d6;--peach-ink:#6b2d0b;
+  --grey:#eceef2;--grey-ink:#2b303a;
+  /* happy accents (small areas only, so the page stays calm) */
+  --a-mint:#7cc79a;--a-blue:#7bb6e8;--a-yellow:#f2c14e;--a-lav:#b59be8;--a-peach:#f2a07b;
+  --font:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --primary:#8bc99a;--primary-dark:#b9e4c4;--tint:#1c261e;
+    --bg:#141814;--surface:#1b201b;--text:#dfe5dd;--muted:#a3b0a5;--border:#2d352d;--shadow:none;
+    --nav-bg:#1b241c;--nav-ink:#cfe8d5;--nav-hover:rgba(255,255,255,.08);--on-primary:#10200f;
+    --hero-from:#1d2a1f;--hero-to:#262a1d;
+    --mint:#134e2b;--mint-ink:#dff1e2;
+    --blue:#0b466e;--blue-ink:#dceeff;
+    --yellow:#5c4800;--yellow-ink:#fff5c9;
+    --lav:#3e2278;--lav-ink:#ede4ff;
+    --peach:#6b2d0b;--peach-ink:#ffe6d6;
+    --grey:#32363f;--grey-ink:#e2e5ec;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:var(--font);line-height:1.65;background:var(--bg);color:var(--text)}
+a{color:var(--primary)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:50;background:var(--nav-bg);border-bottom:1px solid var(--border)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;flex-wrap:wrap}
+.brand{color:var(--nav-ink);font-weight:600;font-style:italic;text-decoration:none;font-size:1.1rem}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:2px;flex-wrap:wrap}
+nav ul a{display:block;color:var(--nav-ink);text-decoration:none;padding:8px 12px;border-radius:999px;font-size:.92rem;transition:background .2s}
+nav ul a:hover,nav ul a:focus-visible{background:var(--nav-hover);outline:none}
+@media (max-width:640px){nav .wrap{padding:6px 12px}nav ul a{padding:6px 9px;font-size:.82rem}}
+
+/* HERO: soft mint-to-sunshine glow */
+header.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--hero-from),var(--hero-to));color:var(--text);padding:68px 0 100px}
+header.hero::before,header.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+header.hero::before{width:380px;height:380px;background:var(--lav);opacity:.5;right:-120px;top:-150px;animation:drift 14s ease-in-out infinite}
+header.hero::after{width:280px;height:280px;background:var(--peach);opacity:.55;left:-90px;bottom:-120px;animation:drift 18s ease-in-out infinite reverse}
+@media (prefers-color-scheme:dark){header.hero::before,header.hero::after{opacity:.22}}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(-22px,16px)}}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.hello{display:inline-block;padding:5px 14px;border-radius:99px;background:var(--surface);border:1px solid var(--border);font-size:.85rem;font-weight:500;margin-bottom:12px}
+.wave-hand{display:inline-block;transform-origin:70% 70%;animation:wave 2.6s ease-in-out infinite}
+@keyframes wave{0%,55%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-8deg)}50%{transform:rotate(10deg)}}
+
+/* PROFILE PHOTO: save your picture as profile.jpg next to index.html */
+.profile-photo{display:block;width:130px;height:130px;margin:0 0 14px;border-radius:50%;object-fit:cover;border:4px solid var(--a-yellow);background:var(--surface)}
+@media (max-width:820px){.profile-photo{margin-inline:auto}}
+
+.hero h1{margin:0 0 6px;font-size:clamp(2rem,5vw,3rem);line-height:1.15}
+.hero p{margin:8px 0}
+.meta{color:var(--muted);font-size:.95rem}
+.goals{margin:6px 0 0;padding-left:1.2rem;font-size:.95rem}
+.goals li{margin:2px 0}
+.sdg-badge{display:inline-block;margin-top:12px;padding:10px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--border);border-left:5px solid var(--a-yellow);font-size:.92rem}
+.stats{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.stats li{background:var(--c);color:var(--k);padding:8px 14px;border-radius:14px;font-size:.8rem;line-height:1.25;transition:transform .2s}
+.stats li:hover{transform:translateY(-3px) rotate(-1.5deg)}
+.stats b{display:block;font-size:1.2rem}
+.wave{position:absolute;left:0;bottom:-1px;width:100%;height:56px;display:block;fill:var(--bg)}
+@media (max-width:820px){.hero .wrap{grid-template-columns:1fr;text-align:center;justify-items:center}.stats{justify-content:center}.sdg-badge{text-align:left}.goals{text-align:left;display:inline-block}}
+
+/* PHONE ILLUSTRATION (ShareHub home screen) */
+.phone{width:min(250px,80vw);background:var(--surface);color:var(--text);border-radius:30px;border:6px solid #7d877e;box-shadow:0 16px 36px rgba(40,60,45,.18);padding:14px 12px 10px;font-size:.7rem;line-height:1.3;text-align:left;animation:float 6s ease-in-out infinite}
+@media (prefers-color-scheme:dark){.phone{border-color:#3a3f37}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+.ph-top{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}
+.ph-logo{font-weight:700;font-style:italic;font-size:1.15rem;color:var(--primary)}
+.ph-loc{color:var(--muted);font-size:.65rem}
+.ph-chips{display:flex;gap:5px;margin-bottom:8px}
+.ph-chips b,.ph-chips i{font-style:normal;font-weight:500;padding:3px 9px;border-radius:99px;background:var(--tint);border:1px solid var(--border);font-size:.62rem}
+.ph-chips b{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.ph-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ph-grid div{background:var(--c);color:var(--k);border-radius:10px;padding:9px 8px;font-weight:600;font-size:.66rem;min-height:44px;display:flex;align-items:flex-end}
+.ph-nav{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding:6px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--border);font-size:.58rem;color:var(--muted)}
+.ph-nav b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--primary);color:var(--on-primary);font-size:.9rem}
+
+/* SECTIONS */
+section{padding:68px 0}
+section:nth-of-type(even){background:var(--tint)}
+h2{margin:0 0 8px;font-size:1.8rem;color:var(--primary-dark)}
+h2::after{content:"";display:block;width:76px;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--a-mint),var(--a-yellow),var(--a-peach),var(--a-lav));margin-top:8px}
+.lead{color:var(--muted);margin:12px 0 28px}
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+
+/* gentle fade-up when a section scrolls into view (only if JavaScript runs) */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+/* CARDS: each one gets a different happy top stripe */
+.card{--accent:var(--a-mint);background:var(--surface);border:1px solid var(--border);border-top:5px solid var(--accent);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.grid .card:nth-child(5n+2){--accent:var(--a-blue)}
+.grid .card:nth-child(5n+3){--accent:var(--a-yellow)}
+.grid .card:nth-child(5n+4){--accent:var(--a-lav)}
+.grid .card:nth-child(5n+5){--accent:var(--a-peach)}
+.card:hover{transform:translateY(-5px);box-shadow:0 10px 24px rgba(40,60,45,.14)}
+.card .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{margin:0;font-size:1.15rem}
+.tag{align-self:flex-start;font-size:.75rem;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--tint);color:var(--primary-dark);border:1px solid var(--border)}
+.card p{margin:0}
+.reflect{border-left:4px solid var(--accent);padding-left:12px;color:var(--muted);font-size:.93rem}
+.video{position:relative;aspect-ratio:16/9;background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-ph{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:2px;color:var(--on-primary);background:linear-gradient(135deg,var(--primary),var(--primary-dark))}
+.video-ph span{font-size:2rem;line-height:1}
+.video-ph p{font-size:.9rem;opacity:.9}
+.btn{align-self:flex-start;margin-top:auto;display:inline-block;padding:10px 22px;border-radius:99px;background:var(--primary);color:var(--on-primary);text-decoration:none;font-weight:600;transition:transform .2s,background .2s}
+.btn:hover,.btn:focus-visible{background:var(--primary-dark);transform:translateY(-2px)}
+.panel{background:var(--surface);border:1px solid var(--border);border-left:6px solid var(--a-yellow);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.panel h3{margin:18px 0 4px;font-size:1.05rem;color:var(--primary-dark)}
+.panel h3:first-child{margin-top:0}
+.panel p{margin:0}
+
+/* FEATURED PROJECT (ShareHub) */
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.feature .video{aspect-ratio:auto;min-height:260px}
+.feature .body{padding:26px 28px 28px;gap:12px}
+.feature h3{font-size:1.6rem;font-style:italic;color:var(--primary)}
+@media (max-width:820px){.feature{grid-template-columns:1fr}.feature .video{aspect-ratio:16/9;min-height:0}}
+.cats{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.cats li{background:var(--c);color:var(--k);padding:3px 11px;border-radius:99px;font-size:.78rem;font-weight:600}
+.flow-label{font-size:.82rem;font-weight:600;color:var(--muted);margin:4px 0 0}
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.flow li{font-size:.8rem;padding:3px 10px;border-radius:8px;background:var(--tint);border:1px solid var(--border)}
+.flow li:not(:last-child)::after{content:"→";margin-left:8px;color:var(--primary)}
+.soon{border:2px dashed var(--border);box-shadow:none;background:transparent}
+.soon:hover{transform:none;box-shadow:none}
+.soon .body{justify-content:center;align-items:flex-start;min-height:200px}
+
+/* SKILLS */
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.chips li{padding:8px 18px;border-radius:99px;background:var(--surface);border:1px solid var(--primary);color:var(--primary-dark);font-weight:500;transition:transform .2s}
+.chips li:hover{transform:translateY(-3px) rotate(-2deg)}
+.chips li:nth-child(6n+1){background:var(--mint);color:var(--mint-ink);border-color:transparent}
+.chips li:nth-child(6n+2){background:var(--blue);color:var(--blue-ink);border-color:transparent}
+.chips li:nth-child(6n+3){background:var(--yellow);color:var(--yellow-ink);border-color:transparent}
+.chips li:nth-child(6n+4){background:var(--lav);color:var(--lav-ink);border-color:transparent}
+.chips li:nth-child(6n+5){background:var(--peach);color:var(--peach-ink);border-color:transparent}
+.chips li:nth-child(6n+6){background:var(--grey);color:var(--grey-ink);border-color:transparent}
+
+/* REPOSITORY LINKS */
+.repo-links{display:flex;flex-wrap:wrap;gap:12px}
+.repo-links .btn{margin-top:0}
+
+footer{background:var(--nav-bg);color:var(--muted);border-top:1px solid var(--border);text-align:center;padding:28px 20px;font-size:.95rem}
+footer p{margin:2px 0}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- MENU BAR: one link for each of the 7 parts -->
+<nav aria-label="Main navigation">
+  <div class="wrap">
+    <a class="brand" href="#home"><span aria-hidden="true">🌿</span> Nurain Umairah</a>
+    <ul>
+      <li><a href="#home">Profile</a></li>
+      <li><a href="#labs">Labs</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#reflection">Reflection</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#resources">Resources</a></li>
+      <li><a href="#repository">Repository</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- 1. STUDENT PROFILE -->
+<header class="hero" id="home">
+  <div class="wrap">
+    <div>
+      <span class="hello"><span class="wave-hand" aria-hidden="true">👋</span> Hello, welcome to my portfolio</span>
+      <!-- Save your picture in the same folder as index.html and name it profile.jpg -->
+      <img class="profile-photo" src="profile.jpg" alt="Photo of Nurain Umairah">
+      <h1>Nurain Umairah</h1>
+      <p class="meta">Matric No: A212603 · Programme: SOFTWARE TECNOLOGY - COMPUTER SCIENCE<br>Instructor: Dr Norizal</p>
+      <p>I am learning Android development with Kotlin and Jetpack Compose. My main project, ShareHub, is a neighbourhood sharing app where people give, sell, lend or request food and useful items instead of throwing them away.</p>
+      <p><strong>My learning goals:</strong></p>
+      <!-- Edit these goals so they sound like you -->
+      <ul class="goals">
+        <li>Build a complete Android app with Kotlin and Jetpack Compose.</li>
+        <li>Store data on the device with Room and connect it to an API, sensors and the cloud.</li>
+        <li>Use technology to support responsible consumption (SDG 12).</li>
+      </ul>
+      <span class="sdg-badge"><strong>SDG 12:</strong> Responsible Consumption and Production, because ShareHub helps neighbours reuse food and items instead of wasting them.</span>
+      <ul class="stats" aria-label="ShareHub at a glance">
+        <li style="--c:var(--mint);--k:var(--mint-ink)"><b>6</b>screens</li>
+        <li style="--c:var(--yellow);--k:var(--yellow-ink)"><b>6</b>categories</li>
+        <li style="--c:var(--lav);--k:var(--lav-ink)"><b>1</b>shared ViewModel</li>
+        <li style="--c:var(--peach);--k:var(--peach-ink)"><b>SDG 12</b>responsible reuse</li>
+      </ul>
+    </div>
+    <div class="phone" role="img" aria-label="Illustration of the ShareHub home screen with six category cards">
+      <div class="ph-top"><span class="ph-logo">ShareHub</span><span class="ph-loc">Kajang, Selangor</span></div>
+      <div class="ph-chips"><b>All</b><i>Food</i><i>Non-food</i></div>
+      <div class="ph-grid">
+        <div style="--c:var(--mint);--k:var(--mint-ink)">Free food</div>
+        <div style="--c:var(--blue);--k:var(--blue-ink)">Free non-food</div>
+        <div style="--c:var(--yellow);--k:var(--yellow-ink)">For sale</div>
+        <div style="--c:var(--lav);--k:var(--lav-ink)">Borrow</div>
+        <div style="--c:var(--peach);--k:var(--peach-ink)">Wanted</div>
+        <div style="--c:var(--grey);--k:var(--grey-ink)">Forum</div>
+      </div>
+      <div class="ph-nav"><span>Home</span><span>Search</span><b>+</b><span>Chat</span><span>Profile</span></div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C240 90 480 0 720 40 S1200 80 1440 30 L1440 80 L0 80 Z"/></svg>
+</header>
+
+<main>
+<!-- 2. LAB SUBMISSIONS -->
+<section id="labs" aria-labelledby="labs-h">
+  <div class="wrap">
+    <h2 id="labs-h"><span aria-hidden="true">🧪</span> Labs</h2>
+    <p class="lead">Five weekly labs covering the foundations of Android app development. Each one added a layer to my ShareHub app.</p>
+    <div class="grid">
+
+      <article class="card">
+        <div class="video"><iframe src="https://www.youtube.com/embed/d5w_Jlda5Qo?si=y1oQcxzLPS3-wBoi" title="Lab 1 (UI) video demonstration" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <div class="body">
+          <span class="tag">Lab 1</span>
+          <h3>Lab 1 — UI</h3>
+          <p>Building the user interface of an Android app.</p>
+          <p class="reflect">I built a static screen with Text, Image, Card, Row, Column and Box. It showed me how layouts nest inside each other, and it became the foundation of ShareHub's Home screen.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="video"><iframe src="https://www.youtube.com/embed/S9CxOrEYKTU?si=pcU_Huropp-YO2rO" title="Lab 2 (Interaction) video demonstration" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <div class="body">
+          <span class="tag">Lab 2</span>
+          <h3>Lab 2 — Interaction</h3>
+          <p>Handling user input, events and state.</p>
+          <p class="reflect">I learned that state drives the UI: when a value kept with remember and mutableStateOf changes, Compose redraws only what depends on it. I used it for the editable location and the Join us button.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="video"><iframe src="https://www.youtube.com/embed/LQaRKgKhRFQ?si=ksZ-lSjC-egpoixN" title="Lab 3 (Material Design) video demonstration" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <div class="body">
+          <span class="tag">Lab 3</span>
+          <h3>Lab 3 — Material Design</h3>
+          <p>Applying Material Design components, theming and layout.</p>
+          <p class="reflect">I applied a Material 3 colour scheme, Poppins typography and dark mode through one theme function. For ShareHub I extended it with pastel category colours that have light and dark versions.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="video"><iframe src="https://www.youtube.com/embed/INKe_vhdF1k?si=LPs_aXT_QQzKUHNZ" title="Lab 4 (Navigation) video demonstration" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <div class="body">
+          <span class="tag">Lab 4</span>
+          <h3>Lab 4 — Navigation</h3>
+          <p>Moving between screens and managing the back stack.</p>
+          <p class="reflect">I learned how NavHost, routes and route arguments connect screens, and how one ViewModel shares data between them. ShareHub now has six screens, from Home to the post form and the history page.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="video"><iframe src="https://www.youtube.com/embed/ugy_twktKaE?si=iifRfeeHmQ6FEWIP" title="Lab 5 (Room) video demonstration" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <div class="body">
+          <span class="tag">Lab 5</span>
+          <h3>Lab 5 — Room</h3>
+          <p>Persisting local data with the Room database.</p>
+          <p class="reflect">Room moves ShareHub's posts from memory into a database with an entity, a DAO, a database class and a repository. This means posts stay after the app is closed.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- 3. PROJECT SUBMISSIONS -->
+<section id="projects" aria-labelledby="projects-h">
+  <div class="wrap">
+    <h2 id="projects-h"><span aria-hidden="true">🌱</span> Projects</h2>
+    <p class="lead">Two apps that apply what I learned to real problems.</p>
+    <div class="grid" style="grid-template-columns:1fr">
+
+      <article class="card feature">
+        <div class="video"><iframe src="https://www.youtube.com/embed/xKcVIRUkIx8?si=LVAzZ03pVzXz8_QX" title="Project 1 (ShareHub) video status report" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <div class="body">
+          <span class="tag">Project 1 · Lab 4 + Working Features</span>
+          <h3>ShareHub</h3>
+          <p><strong>Problem:</strong> Food and useful items are thrown away while people nearby still need them, and there is no simple way for neighbours to share them. ShareHub lets people give, sell, lend or request items so they are reused.</p>
+          <ul class="cats" aria-label="ShareHub categories">
+            <li style="--c:var(--mint);--k:var(--mint-ink)">Free food</li>
+            <li style="--c:var(--blue);--k:var(--blue-ink)">Free non-food</li>
+            <li style="--c:var(--yellow);--k:var(--yellow-ink)">For sale</li>
+            <li style="--c:var(--lav);--k:var(--lav-ink)">Borrow</li>
+            <li style="--c:var(--peach);--k:var(--peach-ink)">Wanted</li>
+            <li style="--c:var(--grey);--k:var(--grey-ink)">Forum</li>
+          </ul>
+          <p class="flow-label">Six screens, plus a bottom sheet menu opened with the + button:</p>
+          <ol class="flow">
+            <li>Home</li><li>Choose type</li><li>Post form</li><li>Success</li><li>Category history</li><li>Post detail</li>
+          </ol>
+          <p class="reflect"><strong>Lessons learned:</strong> A post added in the form appears on Home and in the history page without extra code, because every screen reads the same ViewModel. I learned state hoisting: screens show data and report clicks, while the ViewModel keeps the data.</p>
+          <a class="btn" href="https://github.com/nvtwo/.github.io-eportfolio/tree/main/project1" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+        </div>
+      </article>
+    
+      <article class="card feature">
+        <div class="video">
+          <iframe src="https://www.youtube.com/embed/PROJECT-2-VIDEO-ID"
+            title="Project 2 (ShareHub) Video Stimulated Recall"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+        <div class="body">
+          <span class="tag">Project 2</span>
+          <h3>ShareHub</h3>
+
+          <ul class="cats" aria-label="ShareHub categories">
+          <li style="--c:var(--mint);--k:var(--mint-ink)">Free food</li>
+          <li style="--c:var(--blue);--k:var(--blue-ink)">Free non-food</li>
+          <li style="--c:var(--yellow);--k:var(--yellow-ink)">For sale</li>
+          <li style="--c:var(--lav);--k:var(--lav-ink)">Borrow</li>
+          <li style="--c:var(--peach);--k:var(--peach-ink)">Wanted</li>
+          <li style="--c:var(--grey);--k:var(--grey-ink)">Forum</li>
+        </ul>
+
+        <p class="flow-label">Expanded application screens:</p>
+          <ol class="flow">
+          <li>Login & Register</li>
+          <li>Home</li>
+          <li>Post Form</li>
+          <li>Category Listings</li>
+          <li>Post Detail</li>
+          <li>Search</li>
+          <li>Chat</li>
+          <li>Notifications</li>
+          <li>Profile</li>
+          </ol>
+
+          <p><strong>Technical Integration:</strong>
+          Room Database (Local Persistence), Firebase Firestore (Cloud Integration),
+          Retrofit with Nominatim REST API (External Data), and GPS Location
+          (Hardware Sensor). Haversine Formula is used to calculate distances
+          and sort nearby listings.</p>
+
+          <p class="reflect"><strong>Lessons learned:</strong>
+          I learned to integrate local and cloud databases, retrieve external
+          API data using Retrofit, and access GPS coordinates for
+          location-based features. This project improved my understanding
+          of data synchronization, ViewModel state management and mobile
+          hardware integration.</p>
+
+        <a class="btn" href="https://github.com/nvtwo/.github.io-eportfolio/tree/main/project2"
+      target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+      </div>
+    </article>
+
+
+    </div>
+  </div>
+</section>
+
+<!-- 4. REFLECTION & LEARNING JOURNEY -->
+<section id="reflection" aria-labelledby="reflection-h">
+  <div class="wrap">
+    <h2 id="reflection-h"><span aria-hidden="true">💭</span> Reflection &amp; Learning Journey</h2>
+    <div class="panel" style="margin-top:24px">
+      <h3>My growth</h3>
+      <p>I started with a static screen, then added state, a Material 3 theme, navigation and a shared ViewModel. Next, Room will let ShareHub keep its data after the app closes.</p>
+      <h3>Challenges</h3>
+      <p>The hardest part was understanding how callbacks and state move between screens, and I solved it by tracing one action, like pressing the + button, through the code.</p>
+      <h3>SDG impact</h3>
+      <!-- Edit this so it is in your own words -->
+      <p>Choosing a clear problem (SDG 12) helped me decide which features really mattered. ShareHub shows how a simple app can help neighbours reuse food and items instead of wasting them.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. SKILLS & TECH STACK -->
+<section id="skills" aria-labelledby="skills-h">
+  <div class="wrap">
+    <h2 id="skills-h"><span aria-hidden="true">🧰</span> Skills &amp; Tech Stack</h2>
+    <!-- Add more skills as you learn them, one <li> per skill -->
+    <ul class="chips" style="margin-top:24px">
+      <li>Kotlin</li><li>Jetpack Compose</li><li>Material Design 3</li><li>Navigation Compose</li><li>ViewModel &amp; StateFlow</li><li>Room</li><li>Android Studio</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6. RESOURCES & REFERENCES -->
+<section id="resources" aria-labelledby="resources-h">
+  <div class="wrap">
+    <h2 id="resources-h"><span aria-hidden="true">📚</span> Resources</h2>
+    <div class="panel" style="margin-top:24px">
+      <h3>APIs &amp; Libraries</h3>
+      <ul>
+        <li>Jetpack Compose and Material 3 (androidx.compose.material3)</li>
+        <li>Navigation Compose (androidx.navigation)</li>
+        <li>ViewModel, StateFlow and Kotlin Coroutines (androidx.lifecycle, kotlinx.coroutines)</li>
+        <li>Room (androidx.room), used in Lab 5</li>
+        <li>Poppins typeface (Google Fonts)</li>
+      </ul>
+      <h3>Acknowledgement of AI Assistance</h3>
+      <p>I used Claude, an AI assistant by Anthropic, to help me build and debug the ShareHub code, to explain concepts such as state, navigation and ViewModel, and to draft the text on this page. I ran and tested the app myself, studied the code, and checked the explanations so that I can explain how it works.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. LAB & PROJECT FOLDER / GITHUB LINK -->
+<section id="repository" aria-labelledby="repository-h">
+  <div class="wrap">
+    <h2 id="repository-h"><span aria-hidden="true">🗂️</span> Lab &amp; Project Repository</h2>
+    <p class="lead">All my source code is on GitHub.</p>
+    <div class="repo-links">
+      <!-- Replace each YOUR-USERNAME link with your real GitHub link -->
+      <a class="btn" href="https://github.com/nvtwo/.github.io-eportfolio/tree/main/labs" target="_blank" rel="noopener noreferrer">Lab folder (Labs 1–5)</a>
+      <a class="btn" href="https://github.com/nvtwo/.github.io-eportfolio/tree/main/project1" target="_blank" rel="noopener noreferrer">Project 1: ShareHub</a>
+      <a class="btn" href="https://github.com/nvtwo/.github.io-eportfolio/tree/main/project2" target="_blank" rel="noopener noreferrer">Project 2</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>© <span id="yr">2026</span> Nurain Umairah · Matric No: A212603</p>
+  <p>Made with <span aria-hidden="true">💚</span> for SDG 12: Responsible Consumption and Production</p>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// Until a real YouTube ID replaces VIDEO_ID_HERE, show a neat placeholder instead of a broken player.
+document.querySelectorAll('.video iframe').forEach(function (frame) {
+  if ((frame.getAttribute('src') || '').indexOf('VIDEO_ID_HERE') !== -1) {
+    var ph = document.createElement('div');
+    ph.className = 'video-ph';
+    ph.innerHTML = '<span aria-hidden="true">▶</span><p>Video coming soon</p>';
+    frame.replaceWith(ph);
+  }
+});
+
+// Fade each section in once as it scrolls into view.
+var blocks = document.querySelectorAll('section .wrap');
+if ('IntersectionObserver' in window) {
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.06 });
+  blocks.forEach(function (b) { b.classList.add('reveal'); io.observe(b); });
+}
+</script>
+</body>
+</html>
