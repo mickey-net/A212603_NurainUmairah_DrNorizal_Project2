@@ -1,0 +1,28 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Security Rules for the 'listings' collection
+    match /listings/{listingId} {
+      // Allow any user (or authenticated user) to read listings
+      allow read: if true;
+
+      // Allow authenticated users to create listings if ownerUid matches their Auth UID
+      // Or allow any request.auth != null
+      allow create, update: if request.auth != null &&
+        (request.resource.data.ownerUid == request.auth.uid ||
+         request.resource.data.userId == request.auth.uid);
+
+      // Allow users to delete their own listings
+      allow delete: if request.auth != null &&
+        (resource.data.ownerUid == request.auth.uid ||
+         resource.data.userId == request.auth.uid);
+    }
+
+    // Default rule for other collections (allow read/write for authenticated users)
+    match /{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
