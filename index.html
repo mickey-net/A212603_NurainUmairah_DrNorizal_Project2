@@ -1,518 +1,1491 @@
-<!DOCTYPE html>
-<html lang="en" data-sdg="green">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nurain Umairah | Student e-Portfolio</title>
-<meta name="description" content="Student e-Portfolio of Nurain Umairah: labs, projects, reflection, skills and resources. Featuring ShareHub, a neighbourhood sharing app for SDG 12.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js');</script>
-<style>
-/* SDG 12 uses the green theme to match the ShareHub app: calm sage base + sunny, friendly accents. */
-:root{
-  --primary:#3f7a52;--primary-dark:#2c5a3b;--tint:#eef4ec;
-  --bg:#f6f9f3;--surface:#fcfdfb;--text:#2a332d;--muted:#5d6b61;--border:#dce6da;
-  --radius:18px;--shadow:0 2px 10px rgba(40,60,45,.07);
-  --nav-bg:#e6f1e6;--nav-ink:#2c5a3b;--nav-hover:rgba(44,90,59,.12);--on-primary:#ffffff;
-  --hero-from:#e0f0e3;--hero-to:#fff4cf;
-  /* ShareHub category colours: container / text (same pairs as the app) */
-  --mint:#dff1e2;--mint-ink:#134e2b;
-  --blue:#dceeff;--blue-ink:#0b466e;
-  --yellow:#fff5c9;--yellow-ink:#5c4800;
-  --lav:#ede4ff;--lav-ink:#3e2278;
-  --peach:#ffe6d6;--peach-ink:#6b2d0b;
-  --grey:#eceef2;--grey-ink:#2b303a;
-  /* happy accents (small areas only, so the page stays calm) */
-  --a-mint:#7cc79a;--a-blue:#7bb6e8;--a-yellow:#f2c14e;--a-lav:#b59be8;--a-peach:#f2a07b;
-  --font:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-}
-@media (prefers-color-scheme:dark){
-  :root{
-    --primary:#8bc99a;--primary-dark:#b9e4c4;--tint:#1c261e;
-    --bg:#141814;--surface:#1b201b;--text:#dfe5dd;--muted:#a3b0a5;--border:#2d352d;--shadow:none;
-    --nav-bg:#1b241c;--nav-ink:#cfe8d5;--nav-hover:rgba(255,255,255,.08);--on-primary:#10200f;
-    --hero-from:#1d2a1f;--hero-to:#262a1d;
-    --mint:#134e2b;--mint-ink:#dff1e2;
-    --blue:#0b466e;--blue-ink:#dceeff;
-    --yellow:#5c4800;--yellow-ink:#fff5c9;
-    --lav:#3e2278;--lav-ink:#ede4ff;
-    --peach:#6b2d0b;--peach-ink:#ffe6d6;
-    --grey:#32363f;--grey-ink:#e2e5ec;
-  }
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;font-family:var(--font);line-height:1.65;background:var(--bg);color:var(--text)}
-a{color:var(--primary)}
-.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-
-/* NAV */
-nav{position:sticky;top:0;z-index:50;background:var(--nav-bg);border-bottom:1px solid var(--border)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;flex-wrap:wrap}
-.brand{color:var(--nav-ink);font-weight:600;font-style:italic;text-decoration:none;font-size:1.1rem}
-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:2px;flex-wrap:wrap}
-nav ul a{display:block;color:var(--nav-ink);text-decoration:none;padding:8px 12px;border-radius:999px;font-size:.92rem;transition:background .2s}
-nav ul a:hover,nav ul a:focus-visible{background:var(--nav-hover);outline:none}
-@media (max-width:640px){nav .wrap{padding:6px 12px}nav ul a{padding:6px 9px;font-size:.82rem}}
-
-/* HERO: soft mint-to-sunshine glow */
-header.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--hero-from),var(--hero-to));color:var(--text);padding:68px 0 100px}
-header.hero::before,header.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
-header.hero::before{width:380px;height:380px;background:var(--lav);opacity:.5;right:-120px;top:-150px;animation:drift 14s ease-in-out infinite}
-header.hero::after{width:280px;height:280px;background:var(--peach);opacity:.55;left:-90px;bottom:-120px;animation:drift 18s ease-in-out infinite reverse}
-@media (prefers-color-scheme:dark){header.hero::before,header.hero::after{opacity:.22}}
-@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(-22px,16px)}}
-.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
-.hello{display:inline-block;padding:5px 14px;border-radius:99px;background:var(--surface);border:1px solid var(--border);font-size:.85rem;font-weight:500;margin-bottom:12px}
-.wave-hand{display:inline-block;transform-origin:70% 70%;animation:wave 2.6s ease-in-out infinite}
-@keyframes wave{0%,55%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-8deg)}50%{transform:rotate(10deg)}}
-
-/* PROFILE PHOTO: save your picture as profile.jpg next to index.html */
-.profile-photo{display:block;width:130px;height:130px;margin:0 0 14px;border-radius:50%;object-fit:cover;border:4px solid var(--a-yellow);background:var(--surface)}
-@media (max-width:820px){.profile-photo{margin-inline:auto}}
-
-.hero h1{margin:0 0 6px;font-size:clamp(2rem,5vw,3rem);line-height:1.15}
-.hero p{margin:8px 0}
-.meta{color:var(--muted);font-size:.95rem}
-.goals{margin:6px 0 0;padding-left:1.2rem;font-size:.95rem}
-.goals li{margin:2px 0}
-.sdg-badge{display:inline-block;margin-top:12px;padding:10px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--border);border-left:5px solid var(--a-yellow);font-size:.92rem}
-.stats{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-.stats li{background:var(--c);color:var(--k);padding:8px 14px;border-radius:14px;font-size:.8rem;line-height:1.25;transition:transform .2s}
-.stats li:hover{transform:translateY(-3px) rotate(-1.5deg)}
-.stats b{display:block;font-size:1.2rem}
-.wave{position:absolute;left:0;bottom:-1px;width:100%;height:56px;display:block;fill:var(--bg)}
-@media (max-width:820px){.hero .wrap{grid-template-columns:1fr;text-align:center;justify-items:center}.stats{justify-content:center}.sdg-badge{text-align:left}.goals{text-align:left;display:inline-block}}
-
-/* PHONE ILLUSTRATION (ShareHub home screen) */
-.phone{width:min(250px,80vw);background:var(--surface);color:var(--text);border-radius:30px;border:6px solid #7d877e;box-shadow:0 16px 36px rgba(40,60,45,.18);padding:14px 12px 10px;font-size:.7rem;line-height:1.3;text-align:left;animation:float 6s ease-in-out infinite}
-@media (prefers-color-scheme:dark){.phone{border-color:#3a3f37}}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-10px) rotate(1deg)}}
-.ph-top{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}
-.ph-logo{font-weight:700;font-style:italic;font-size:1.15rem;color:var(--primary)}
-.ph-loc{color:var(--muted);font-size:.65rem}
-.ph-chips{display:flex;gap:5px;margin-bottom:8px}
-.ph-chips b,.ph-chips i{font-style:normal;font-weight:500;padding:3px 9px;border-radius:99px;background:var(--tint);border:1px solid var(--border);font-size:.62rem}
-.ph-chips b{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
-.ph-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.ph-grid div{background:var(--c);color:var(--k);border-radius:10px;padding:9px 8px;font-weight:600;font-size:.66rem;min-height:44px;display:flex;align-items:flex-end}
-.ph-nav{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding:6px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--border);font-size:.58rem;color:var(--muted)}
-.ph-nav b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--primary);color:var(--on-primary);font-size:.9rem}
-
-/* SECTIONS */
-section{padding:68px 0}
-section:nth-of-type(even){background:var(--tint)}
-h2{margin:0 0 8px;font-size:1.8rem;color:var(--primary-dark)}
-h2::after{content:"";display:block;width:76px;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--a-mint),var(--a-yellow),var(--a-peach),var(--a-lav));margin-top:8px}
-.lead{color:var(--muted);margin:12px 0 28px}
-.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-
-/* gentle fade-up when a section scrolls into view (only if JavaScript runs) */
-.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
-.js .reveal.in{opacity:1;transform:none}
-
-/* CARDS: each one gets a different happy top stripe */
-.card{--accent:var(--a-mint);background:var(--surface);border:1px solid var(--border);border-top:5px solid var(--accent);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
-.grid .card:nth-child(5n+2){--accent:var(--a-blue)}
-.grid .card:nth-child(5n+3){--accent:var(--a-yellow)}
-.grid .card:nth-child(5n+4){--accent:var(--a-lav)}
-.grid .card:nth-child(5n+5){--accent:var(--a-peach)}
-.card:hover{transform:translateY(-5px);box-shadow:0 10px 24px rgba(40,60,45,.14)}
-.card .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
-.card h3{margin:0;font-size:1.15rem}
-.tag{align-self:flex-start;font-size:.75rem;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--tint);color:var(--primary-dark);border:1px solid var(--border)}
-.card p{margin:0}
-.reflect{border-left:4px solid var(--accent);padding-left:12px;color:var(--muted);font-size:.93rem}
-.video{position:relative;aspect-ratio:16/9;background:#000}
-.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.video-ph{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:2px;color:var(--on-primary);background:linear-gradient(135deg,var(--primary),var(--primary-dark))}
-.video-ph span{font-size:2rem;line-height:1}
-.video-ph p{font-size:.9rem;opacity:.9}
-.btn{align-self:flex-start;margin-top:auto;display:inline-block;padding:10px 22px;border-radius:99px;background:var(--primary);color:var(--on-primary);text-decoration:none;font-weight:600;transition:transform .2s,background .2s}
-.btn:hover,.btn:focus-visible{background:var(--primary-dark);transform:translateY(-2px)}
-.panel{background:var(--surface);border:1px solid var(--border);border-left:6px solid var(--a-yellow);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
-.panel h3{margin:18px 0 4px;font-size:1.05rem;color:var(--primary-dark)}
-.panel h3:first-child{margin-top:0}
-.panel p{margin:0}
-
-/* SCREENSHOTS: put the image files in a folder called "images" next to index.html */
-.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:16px 20px 0}
-.shots.three{grid-template-columns:repeat(3,1fr);padding:0}
-.shots figure{margin:0}
-.shots .ph{position:relative;aspect-ratio:9/16;overflow:hidden;border-radius:12px;background:var(--tint);border:1px dashed var(--border);display:grid;place-items:center;text-align:center;padding:6px;font-size:.7rem;color:var(--muted)}
-.shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--tint)}
-.shots figcaption{margin-top:4px;font-size:.72rem;color:var(--muted);text-align:center}
-
-/* FEATURED PROJECT (ShareHub) */
-.feature{display:grid;grid-template-columns:1fr 1fr;gap:0}
-.feature .video{aspect-ratio:auto;min-height:260px}
-.feature .body{padding:26px 28px 28px;gap:12px}
-.feature h3{font-size:1.6rem;font-style:italic;color:var(--primary)}
-@media (max-width:820px){.feature{grid-template-columns:1fr}.feature .video{aspect-ratio:16/9;min-height:0}}
-.cats{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.cats li{background:var(--c);color:var(--k);padding:3px 11px;border-radius:99px;font-size:.78rem;font-weight:600}
-.flow-label{font-size:.82rem;font-weight:600;color:var(--muted);margin:4px 0 0}
-.flow{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
-.flow li{font-size:.8rem;padding:3px 10px;border-radius:8px;background:var(--tint);border:1px solid var(--border)}
-.flow li:not(:last-child)::after{content:"→";margin-left:8px;color:var(--primary)}
-.soon{border:2px dashed var(--border);box-shadow:none;background:transparent}
-.soon:hover{transform:none;box-shadow:none}
-.soon .body{justify-content:center;align-items:flex-start;min-height:200px}
-
-/* SKILLS */
-.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-.chips li{padding:8px 18px;border-radius:99px;background:var(--surface);border:1px solid var(--primary);color:var(--primary-dark);font-weight:500;transition:transform .2s}
-.chips li:hover{transform:translateY(-3px) rotate(-2deg)}
-.chips li:nth-child(6n+1){background:var(--mint);color:var(--mint-ink);border-color:transparent}
-.chips li:nth-child(6n+2){background:var(--blue);color:var(--blue-ink);border-color:transparent}
-.chips li:nth-child(6n+3){background:var(--yellow);color:var(--yellow-ink);border-color:transparent}
-.chips li:nth-child(6n+4){background:var(--lav);color:var(--lav-ink);border-color:transparent}
-.chips li:nth-child(6n+5){background:var(--peach);color:var(--peach-ink);border-color:transparent}
-.chips li:nth-child(6n+6){background:var(--grey);color:var(--grey-ink);border-color:transparent}
-
-/* REPOSITORY LINKS */
-.repo-links{display:flex;flex-wrap:wrap;gap:12px}
-.repo-links .btn{margin-top:0}
-
-footer{background:var(--nav-bg);color:var(--muted);border-top:1px solid var(--border);text-align:center;padding:28px 20px;font-size:.95rem}
-footer p{margin:2px 0}
-
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .js .reveal{opacity:1;transform:none}
-}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ShareHub | Nurain Umairah e-Portfolio</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;700&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --card: #fbf8ef;
+        --ink: #1f1d1c;
+        --lav: #c9bdf2;
+        --sage: #a9c3a0;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 60px;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.65 Figtree,
+          system-ui,
+          sans-serif;
+      }
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: var(--ink);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding: 12px max(20px, calc(50% - 520px));
+      }
+      nav a {
+        color: #fdfaf1;
+        text-decoration: none;
+        margin-right: 16px;
+        font-size: 0.9rem;
+      }
+      nav .logo {
+        font-weight: 800;
+        font-size: 1.15rem;
+      }
+      header {
+        background: var(--ink);
+        color: #fdfaf1;
+        text-align: center;
+        padding-top: 48px;
+      }
+      header > div {
+        max-width: 680px;
+        margin: auto;
+        padding: 0 20px;
+      }
+      h1 {
+        font-size: clamp(2.2rem, 6vw, 3.4rem);
+        line-height: 1.1;
+        margin: 0 0 8px;
+      }
+      header ul {
+        display: inline-block;
+        text-align: left;
+      }
+      header svg {
+        display: block;
+        width: 100%;
+        height: 190px;
+      }
+      section {
+        max-width: 1080px;
+        margin: auto;
+        padding: 52px 20px;
+      }
+      h2 {
+        text-align: center;
+        font-size: 2rem;
+        line-height: 1.2;
+        margin: 0 0 28px;
+      }
+      h3 {
+        margin: 0 0 6px;
+        font-size: 1.3rem;
+      }
+      .card {
+        background: var(--card);
+        border-radius: 14px;
+        padding: 22px;
+        margin-bottom: 22px;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+        align-items: start;
+      }
+      .full {
+        grid-column: 1/-1;
+      }
+      .video {
+        aspect-ratio: 16/9;
+        background: var(--ink);
+        color: #fdfaf1;
+        display: grid;
+        place-items: center;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+      .note {
+        color: #56524c;
+        border-left: 4px solid var(--lav);
+        padding-left: 12px;
+      }
+      .shots {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+      .five {
+        grid-template-columns: repeat(5, 1fr);
+      }
+      figure {
+        margin: 0;
+        text-align: center;
+        font-size: 0.8rem;
+      }
+      figure div {
+        position: relative;
+        aspect-ratio: 9/16;
+        border: 1.5px dashed #b8b09c;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        color: #6d675b;
+        overflow-wrap: anywhere;
+      }
+      figure img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .band {
+        background: var(--sage) radial-gradient(ellipse at 15% 20%, #c4d5ba 0 18%, transparent 19%);
+      }
+      .band section {
+        max-width: 760px;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        padding: 0;
+        list-style: none;
+      }
+      .chips li {
+        background: var(--card);
+        padding: 7px 16px;
+        border-radius: 8px;
+      }
+      .btn {
+        display: inline-block;
+        background: var(--lav);
+        color: var(--ink);
+        padding: 9px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 700;
+        margin: 4px;
+      }
+      footer {
+        background: var(--lav);
+        text-align: center;
+        padding: 30px 20px;
+      }
+      @media (max-width: 720px) {
+        .split {
+          grid-template-columns: 1fr;
+        }
+        .shots,
+        .five {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      h1,
+      h2,
+      h3,
+      .logo {
+        font-family: "Bricolage Grotesque", Figtree, sans-serif;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+      }
+      .card {
+        border: 1px solid #e8e2d2;
+      }
+      .deck {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        row-gap: 36px;
+        padding: 12px 0;
+      }
+      .deck figure {
+        background: #a98bea;
+        color: #fff;
+        border-radius: 18px;
+        padding: 14px;
+        margin: 0 -4px;
+        text-align: left;
+        transform: rotate(-4deg);
+        box-shadow: 0 8px 18px rgba(31, 29, 28, 0.16);
+        position: relative;
+        transition: transform 0.2s;
+      }
+      .deck figure:nth-child(even) {
+        transform: rotate(4deg) translateY(10px);
+      }
+      .deck figure:nth-child(4n + 2) {
+        background: #f9772f;
+      }
+      .deck figure:nth-child(4n + 3) {
+        background: #f4699b;
+      }
+      .deck figure:nth-child(4n) {
+        background: #ffc21f;
+      }
+      .deck figure:hover {
+        transform: none;
+        z-index: 1;
+      }
+      .deck figure > b {
+        display: inline-grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #fff;
+        color: #1f1d1c;
+      }
+      .deck figcaption {
+        font:
+          800 1.05rem/1.15 "Bricolage Grotesque",
+          sans-serif;
+        text-transform: uppercase;
+        min-height: 2.3em;
+        margin: 8px 0;
+      }
+      .deck figure div {
+        background: #fff8ea;
+        border: 0;
+      }
+      .deck p {
+        margin: 8px 0 0;
+        line-height: 1.35;
+        min-height: 2.7em;
+      }
+      @media (max-width: 820px) {
+        .deck {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      /* clean SDG 12 theme */
+      :root {
+        --ink: #1f2a22;
+        --sage: #eef3ea;
+        --lav: #f1d79c;
+        --card: #fff;
+      }
+      body {
+        line-height: 1.7;
+      }
+      nav {
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 3px solid #bf8b2e;
+      }
+      nav a {
+        color: var(--ink);
+      }
+      header {
+        background: #1f3d2f;
+      }
+      header h1 {
+        color: #fff;
+      }
+      header b {
+        color: #f1d79c;
+      }
+      header svg {
+        height: 130px;
+      }
+      header circle {
+        fill: #bf8b2e;
+      }
+      header path:nth-of-type(1) {
+        fill: #8fae7e;
+      }
+      header path:nth-of-type(2) {
+        fill: #c9a45c;
+      }
+      header path:nth-of-type(3) {
+        fill: #5f8a6b;
+      }
+      section {
+        padding: 72px 20px;
+      }
+      .card {
+        border: 1px solid #e3e8df;
+        box-shadow: none;
+        padding: 28px;
+      }
+      .note {
+        border-color: #bf8b2e;
+      }
+      .band {
+        background: var(--sage);
+      }
+      .chips li {
+        border: 1px solid #cfdac9;
+      }
+      .deck {
+        gap: 18px;
+      }
+      .deck figure,
+      .deck figure:nth-child(n) {
+        transform: none;
+        margin: 0;
+        box-shadow: none;
+        background: #fff;
+        color: var(--ink);
+        border: 1px solid #e3e8df;
+        border-top: 6px solid #bf8b2e;
+      }
+      .deck figure:nth-child(even) {
+        border-top-color: #3f7a52;
+      }
+      .deck figure > b {
+        background: var(--sage);
+      }
+      .deck figcaption {
+        text-transform: none;
+      }
+      .deck figure div {
+        background: var(--sage);
+      }
+      footer {
+        background: #1f3d2f;
+        color: #fff;
+      }
+      /* white, raised cards, green shadow */
+      :root {
+        --bg: #ffffff;
+      }
+      body,
+      nav,
+      header,
+      footer,
+      .band {
+        background: #ffffff;
+        color: #1f2a22;
+      }
+      nav {
+        border: 0;
+        box-shadow: 0 2px 16px rgba(46, 125, 70, 0.12);
+      }
+      header {
+        padding: 64px 20px 0;
+        overflow: hidden;
+      }
+      header h1,
+      header b {
+        color: #1f2a22;
+      }
+      header h1 {
+        font-size: clamp(2.6rem, 7vw, 4.4rem);
+      }
+      h1 em {
+        font-family: "Instrument Serif", serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+      .btn {
+        background: #2e7d46;
+        color: #fff;
+        border-radius: 99px;
+        box-shadow: 0 10px 24px rgba(46, 125, 70, 0.38);
+      }
+      .arc {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin: 40px 0;
+        perspective: 900px;
+      }
+      .arc div {
+        flex: 0 0 130px;
+        aspect-ratio: 9/16;
+        position: relative;
+        display: grid;
+        place-items: center;
+        background: #eef6ef;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 18px 32px rgba(46, 125, 70, 0.25);
+      }
+      .arc img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .arc div:nth-child(1),
+      .arc div:nth-child(7) {
+        transform: scale(1.14) rotateY(0);
+      }
+      .arc div:nth-child(1),
+      .arc div:nth-child(2) {
+        rotate: y 28deg;
+      }
+      .arc div:nth-child(6),
+      .arc div:nth-child(7) {
+        rotate: y -28deg;
+      }
+      .arc div:nth-child(4) {
+        transform: scale(0.86);
+      }
+      header .profile {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+        max-width: 1040px;
+        margin: auto;
+        text-align: center;
+      }
+      .card,
+      .deck figure,
+      .deck figure:nth-child(n),
+      .chips li {
+        background: #ffffff;
+        border: 0;
+        border-radius: 20px;
+        box-shadow: 0 14px 34px rgba(46, 125, 70, 0.18);
+      }
+      summary {
+        cursor: pointer;
+        color: #2e7d46;
+        font-weight: 700;
+        margin: 8px 0;
+      }
+      .video {
+        background: #eef6ef;
+        color: #2e7d46;
+      }
+      .deck figure div {
+        background: #eef6ef;
+      }
+      footer {
+        border-top: 1px solid #e5efe7;
+      }
+      @media (max-width: 720px) {
+        header .profile {
+          grid-template-columns: 1fr;
+        }
+        .arc div {
+          flex-basis: 90px;
+        }
+      }
+      header .profile {
+        margin-top: 44px;
+        padding-bottom: 12px;
+      }
+      /* hover interaction */
+      .deck figure {
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s,
+          opacity 0.3s;
+      }
+      .deck:hover figure,
+      .deck:focus-within figure {
+        opacity: 0.6;
+      }
+      .deck figure:nth-child(n):hover,
+      .deck figure:nth-child(n):focus {
+        opacity: 1;
+        transform: translateY(-14px) scale(1.08);
+        box-shadow: 0 26px 48px rgba(46, 125, 70, 0.35);
+        z-index: 2;
+        outline: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .deck figure {
+          transition: none;
+        }
+      }
+      /* SDG 12 gold accent under headings */
+      h1::after,
+      h2::after {
+        content: "";
+        display: block;
+        width: 84px;
+        height: 6px;
+        border-radius: 99px;
+        background: #bf8b2e;
+        margin: 14px auto 0;
+      }
+      .impact {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+        text-align: center;
+      }
+      .target {
+        display: inline-block;
+        background: #bf8b2e;
+        color: #1f2a22;
+        border-radius: 99px;
+        padding: 3px 14px;
+        margin-bottom: 10px;
+        font-size: 0.85rem;
+      }
+      @media (max-width: 720px) {
+        .impact {
+          grid-template-columns: 1fr;
+        }
+      }
+      nav a[href^="#"]:not(.logo) {
+        padding: 4px 2px;
+        margin-right: 16px;
+        border-bottom: 2px solid transparent;
+        transition: border-color 0.25s;
+      }
+      nav a[href^="#"].on:not(.logo) {
+        border-bottom-color: #d9ac52;
+      }
+      /* dark green touches */
+      #sdg,
+      #screens {
+        max-width: none;
+        background: #1f3d2f;
+        padding-left: max(20px, calc(50% - 520px));
+        padding-right: max(20px, calc(50% - 520px));
+      }
+      #sdg > h2,
+      #screens > h2 {
+        color: #fff;
+      }
+      #sdg .card,
+      #screens figure {
+        color: #1f2a22;
+      }
+      footer {
+        background: #1f3d2f;
+        color: #fff;
+      }
+      /* Poppins everywhere except the main title */
+      body,
+      h2,
+      h3,
+      .logo,
+      .deck figcaption {
+        font-family: Poppins, system-ui, sans-serif;
+      }
+      h2,
+      h3,
+      .logo,
+      .deck figcaption {
+        font-weight: 600;
+        letter-spacing: 0;
+      }
+      /* sliding app screens */
+      .deck {
+        display: flex;
+        gap: 20px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 24px 16px 40px;
+        scroll-padding: 0 16px;
+      }
+      .deck figure,
+      .deck figure:nth-child(n) {
+        flex: 0 0 220px;
+        scroll-snap-align: start;
+      }
+      .slide {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+      }
+      .slide button {
+        width: 46px;
+        height: 46px;
+        border: 0;
+        border-radius: 50%;
+        background: #fff;
+        color: #1f3d2f;
+        font-size: 1.3rem;
+        cursor: pointer;
+      }
+      /* modern phone frames */
+      #screens .deck figure:nth-child(n) {
+        flex-basis: 230px;
+        background: none;
+        border: 0;
+        box-shadow: none;
+        padding: 0;
+        color: #fff;
+        text-align: center;
+      }
+      #screens .deck figure div {
+        border: 7px solid #ffffff;
+        border-radius: 34px;
+        background: #f4faf5;
+        box-shadow: 0 20px 36px rgba(0, 0, 0, 0.35);
+        order: -1;
+      }
+      #screens .deck figure {
+        display: flex;
+        flex-direction: column;
+      }
+      #screens .deck figure > b {
+        display: none;
+      }
+      #screens .deck figcaption {
+        margin: 18px 0 0;
+        min-height: 0;
+        font-size: 1.05rem;
+      }
+      #screens .deck p {
+        margin: 4px 0 0;
+        min-height: 0;
+        font-size: 0.82rem;
+        color: #c5d8cc;
+      }
+      #screens .deck:hover figure {
+        opacity: 0.7;
+      }
+      #screens .deck figure:nth-child(n):hover,
+      #screens .deck figure:nth-child(n):focus {
+        opacity: 1;
+        transform: translateY(-12px);
+        box-shadow: none;
+      }
+      .slide button {
+        background: rgba(255, 255, 255, 0.14);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+      .slide button:hover {
+        background: #bf8b2e;
+      }
+      .deck {
+        scrollbar-width: none;
+      }
+      h4 {
+        margin: 18px 0 8px;
+        color: #2e7d46;
+      }
+      .boxes {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 10px;
+      }
+      .boxes span {
+        background: #eef6ef;
+        border-radius: 12px;
+        padding: 12px;
+        text-align: center;
+        font-size: 0.85rem;
+      }
+      .boxes b {
+        display: block;
+        font-size: 0.95rem;
+      }
+      .refs a {
+        display: grid;
+        text-decoration: none;
+        color: inherit;
+        transition: transform 0.2s;
+      }
+      .refs a:hover {
+        transform: translateY(-4px);
+      }
+      .growth {
+        list-style: none;
+        padding: 0;
+        margin: 12px 0 28px;
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        text-align: center;
+        font-size: 0.8rem;
+      }
+      .growth li {
+        position: relative;
+      }
+      .growth li::before {
+        content: "";
+        display: block;
+        width: 16px;
+        height: 16px;
+        margin: 0 auto 10px;
+        border-radius: 50%;
+        background: #bf8b2e;
+        position: relative;
+        z-index: 1;
+      }
+      .growth li:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        top: 7px;
+        left: 50%;
+        width: 100%;
+        height: 2px;
+        background: #d9ac52;
+      }
+      .growth b {
+        display: block;
+        font-size: 0.9rem;
+        color: #2e7d46;
+      }
+      @media (max-width: 720px) {
+        .growth {
+          grid-template-columns: 1fr;
+          text-align: left;
+          row-gap: 14px;
+        }
+        .growth li {
+          display: flex;
+          gap: 10px;
+          align-items: center;
+        }
+        .growth li::before {
+          margin: 0;
+        }
+        .growth li::after {
+          display: none;
+        }
+      }
+    /* animated growth */
+.growth li{--d:calc(var(--i)*.6s)}
+.growth li:nth-child(1){--i:0}.growth li:nth-child(2){--i:1}.growth li:nth-child(3){--i:2}.growth li:nth-child(4){--i:3}.growth li:nth-child(5){--i:4}.growth li:nth-child(6){--i:5}
+.growth li:last-child::before{box-shadow:0 0 0 6px rgba(191,139,46,.3)}
+.growth.wait li{opacity:.15}
+.growth.wait li::after{width:0}
+.growth.go li{animation:pop .6s var(--d) both}
+.growth.go li::before{animation:glow .8s var(--d) both}
+.growth.go li:not(:last-child)::after{animation:draw .5s calc(var(--d) + .2s) linear both}
+@keyframes pop{from{opacity:.15;transform:translateY(16px) scale(.8)}60%{transform:translateY(-6px) scale(1.12)}to{opacity:1;transform:none}}
+@keyframes glow{0%{box-shadow:0 0 0 0 rgba(191,139,46,.8)}100%{box-shadow:0 0 0 14px rgba(191,139,46,0)}}
+@keyframes draw{from{width:0}to{width:100%}}
+.boxes.refs{grid-template-columns:repeat(5,1fr)}
+@media(max-width:720px){.boxes.refs{grid-template-columns:repeat(2,1fr)}}
 </style>
-</head>
-<body>
-
-<!-- MENU BAR: one link for each of the 7 parts -->
-<nav aria-label="Main navigation">
-  <div class="wrap">
-    <a class="brand" href="#home"><span aria-hidden="true"></span> TTTM2213</a>
-    <ul>
-      <li><a href="#home">Profile</a></li>
-      <li><a href="#labs">Labs</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#reflection">Reflection</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#resources">Resources</a></li>
-      <li><a href="#repository">Repository</a></li>
-    </ul>
-  </div>
-</nav>
-
-<!-- 1. STUDENT PROFILE -->
-<header class="hero" id="home">
-  <div class="wrap">
-    <div>
-      <!-- Save your picture in the same folder as index.html and name it profile.jpg -->
-      <img class="profile-photo" src="image/photo/image.jpg" alt="Photo of Nurain Umairah">
-      <h1>Nurain Umairah</h1>
-      <p class="meta">Matric No: A212603 - Programme: Software Technology (Computer Science)<br>Instructor: Dr Norizal</p>
-      <p>I am learning Android development with Kotlin and Jetpack Compose. My main project, ShareHub, is a neighbourhood sharing app where people give, sell, lend or request food and useful items instead of throwing them away.</p>
-      <p><strong>My learning goals:</strong></p>
-      <!-- Edit these goals so they sound like you -->
-      <ul class="goals">
-        <li>Build a complete Android app called ShareHub with Kotlin and Jetpack Compose.</li>
-        <li>Store data on the device with Room and connect it to an API, sensors and the cloud.</li>
-        <li>Use technology to support responsible consumption (SDG 12).</li>
-      </ul>
-      <span class="sdg-badge"><strong>SDG 12:</strong> Responsible Consumption and Production, because ShareHub helps neighbours reuse food and items instead of wasting them.</span>
-      <ul class="stats" aria-label="ShareHub at a glance">
-        <li style="--c:var(--mint);--k:var(--mint-ink)"><b>6</b>screens</li>
-        <li style="--c:var(--yellow);--k:var(--yellow-ink)"><b>6</b>categories</li>
-        <li style="--c:var(--lav);--k:var(--lav-ink)"><b>1</b>shared ViewModel</li>
-        <li style="--c:var(--peach);--k:var(--peach-ink)"><b>SDG 12</b>responsible reuse</li>
-      </ul>
-    </div>
-    <div class="phone" role="img" aria-label="Illustration of the ShareHub home screen with six category cards">
-      <div class="ph-top"><span class="ph-logo">ShareHub</span><span class="ph-loc">Kajang, Selangor</span></div>
-      <div class="ph-chips"><b>All</b><i>Food</i><i>Non-food</i></div>
-      <div class="ph-grid">
-        <div style="--c:var(--mint);--k:var(--mint-ink)">Free food</div>
-        <div style="--c:var(--blue);--k:var(--blue-ink)">Free non-food</div>
-        <div style="--c:var(--yellow);--k:var(--yellow-ink)">For sale</div>
-        <div style="--c:var(--lav);--k:var(--lav-ink)">Borrow</div>
-        <div style="--c:var(--peach);--k:var(--peach-ink)">Wanted</div>
-        <div style="--c:var(--grey);--k:var(--grey-ink)">Forum</div>
+  </head>
+  <body>
+    <nav>
+      <a class="logo" href="#home">ShareHub</a>
+      <div>
+        <a href="#sdg">SDG 12</a>
+        <a href="#profile">Profile</a>
+        <a href="#labs">Labs</a>
+        <a href="#projects">Projects</a>
+        <a href="#screens">App screens</a>
+        <a href="#reflection">Reflection</a>
+        <a href="#skills">Skills</a>
+        <a href="#resources">Resources</a>
+        <a href="#repo">Repository</a>
       </div>
-      <div class="ph-nav"><span>Home</span><span>Search</span><b>+</b><span>Chat</span><span>Profile</span></div>
-    </div>
-  </div>
-  <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C240 90 480 0 720 40 S1200 80 1440 30 L1440 80 L0 80 Z"/></svg>
-</header>
-
-<main>
-<!-- 2. LAB SUBMISSIONS -->
-<section id="labs" aria-labelledby="labs-h">
-  <div class="wrap">
-    <h2 id="labs-h"><span aria-hidden="true"></span> Labs</h2>
-    <p class="lead">Five weekly labs covering the foundations of Android app development. Each one added a layer to my ShareHub app.</p>
-    <div class="grid">
-
-      <article class="card">
-        <div class="video"><iframe src="https://www.youtube.com/embed/d5w_Jlda5Qo?si=y1oQcxzLPS3-wBoi" title="Lab 1 (UI) video demonstration" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-        <div class="shots">
-          <figure><div class="ph"><span>Add screenshot</span><img src="images/lab1-1.png" alt="Lab 1 screenshot: static screen built with cards, rows and columns" loading="lazy" onerror="this.remove()"></div><figcaption>Lab 1 · screen 1</figcaption></figure>
-          <figure><div class="ph"><span>Add screenshot</span><img src="images/lab1-2.png" alt="Lab 1 screenshot: second view of the UI layout" loading="lazy" onerror="this.remove()"></div><figcaption>Lab 1 · screen 2</figcaption></figure>
+    </nav>
+    <header id="home">
+      <h1><em>Share more,</em><br />waste less.</h1>
+      <p>SDG 12: helping neighbours reuse food and items.</p>
+      <a class="btn" href="#projects">View my projects</a>
+      <div class="profile" id="profile">
+        <div class="card">
+          <h3>Nurain Umairah Binti Abdul Kadir</h3>
+          <p>A212603<br />Software Technology (Computer Science)<br />Instructor: Dr Norizal</p>
         </div>
-        <div class="body">
-          <span class="tag">Lab 1</span>
-          <h3>Lab 1 — UI</h3>
-          <p>Building the user interface of an Android app.</p>
-          <p class="reflect">I built a static screen with Text, Image, Card, Row, Column and Box. It showed me how layouts nest inside each other, and it became the foundation of ShareHub's Home screen.</p>
+        <div class="card">
+          <h3>Introduction</h3>
+          <p>
+            Mobile Application Programming give opportunity to explore how mobile applications are
+            developed using Kotlin and how different technologies work together. It is interesting
+            how an idea can be turned into a functional application that solves real-world problems.
+          </p>
         </div>
-      </article>
-
-      <article class="card">
-        <div class="video"><iframe src="https://www.youtube.com/embed/S9CxOrEYKTU?si=pcU_Huropp-YO2rO" title="Lab 2 (Interaction) video demonstration" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-        <div class="shots">
-          <figure><div class="ph"><span>Add screenshot</span><img src="images/lab2-1.png" alt="Lab 2 screenshot: screen with an editable location and a Join us button" loading="lazy" onerror="this.remove()"></div><figcaption>Lab 2 · screen 1</figcaption></figure>
-          <figure><div class="ph"><span>Add screenshot</span><img src="images/lab2-2.png" alt="Lab 2 screenshot: screen after the button state has changed" loading="lazy" onerror="this.remove()"></div><figcaption>Lab 2 · screen 2</figcaption></figure>
+        <div class="card">
+          <h3>Learning goals</h3>
+          <p>
+            develop a complete Android application using Kotlin and Jetpack Compose while
+            understanding and applying Material Design, UI interactions, navigation, Room Database,
+            Firebase integration, REST APIs and GPS services.
+          </p>
         </div>
-        <div class="body">
-          <span class="tag">Lab 2</span>
-          <h3>Lab 2 — Interaction</h3>
-          <p>Handling user input, events and state.</p>
-          <p class="reflect">I learned that state drives the UI: when a value kept with remember and mutableStateOf changes, Compose redraws only what depends on it. I used it for the editable location and the Join us button.</p>
+      </div>
+    </header>
+    <section id="sdg">
+      <h2>How ShareHub supports SDG 12</h2>
+      <div class="impact">
+        <div class="card">
+          <b class="target">Target 12.3</b>
+          <h3>Share</h3>
+          <p>Give away extra food before it goes to waste.</p>
         </div>
-      </article>
-
-      <article class="card">
-        <div class="video"><iframe src="https://www.youtube.com/embed/LQaRKgKhRFQ?si=ksZ-lSjC-egpoixN" title="Lab 3 (Material Design) video demonstration" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-        <div class="shots">
-          <figure><div class="ph"><span>Add screenshot</span><img src="images/lab3-1.png" alt="Lab 3 screenshot: app in light mode with the Material 3 theme" loading="lazy" onerror="this.remove()"></div><figcaption>Lab 3 · light mode</figcaption></figure>
-          <figure><div class="ph"><span>Add screenshot</span><img src="images/lab3-2.png" alt="Lab 3 screenshot: app in dark mode with the Material 3 theme" loading="lazy" onerror="this.remove()"></div><figcaption>Lab 3 · dark mode</figcaption></figure>
+        <div class="card">
+          <b class="target">Target 12.5</b>
+          <h3>Reuse</h3>
+          <p>Sell or lend items so they are used again.</p>
         </div>
-        <div class="body">
-          <span class="tag">Lab 3</span>
-          <h3>Lab 3 — Material Design</h3>
-          <p>Applying Material Design components, theming and layout.</p>
-          <p class="reflect">I applied a Material 3 colour scheme, Poppins typography and dark mode through one theme function. For ShareHub I extended it with pastel category colours that have light and dark versions.</p>
+        <div class="card">
+          <b class="target">Target 12.5</b>
+          <h3>Reduce</h3>
+          <p>Keep usable things out of the bin.</p>
         </div>
-      </article>
-
-      <article class="card">
-        <div class="video"><iframe src="https://www.youtube.com/embed/INKe_vhdF1k?si=LPs_aXT_QQzKUHNZ" title="Lab 4 (Navigation) video demonstration" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-        <div class="shots">
-          <figure><div class="ph"><span>Add screenshot</span><img src="images/lab4-1.png" alt="Lab 4 screenshot: the Home screen of the app" loading="lazy" onerror="this.remove()"></div><figcaption>Lab 4 · Home</figcaption></figure>
-          <figure><div class="ph"><span>Add screenshot</span><img src="images/lab4-2.png" alt="Lab 4 screenshot: a second screen reached through navigation" loading="lazy" onerror="this.remove()"></div><figcaption>Lab 4 · next screen</figcaption></figure>
-        </div>
-        <div class="body">
-          <span class="tag">Lab 4</span>
-          <h3>Lab 4 — Navigation</h3>
-          <p>Moving between screens and managing the back stack.</p>
-          <p class="reflect">I learned how NavHost, routes and route arguments connect screens, and how one ViewModel shares data between them. ShareHub now has six screens, from Home to the post form and the history page.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="video"><iframe src="https://www.youtube.com/embed/ugy_twktKaE?si=iifRfeeHmQ6FEWIP" title="Lab 5 (Room) video demonstration" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-        <div class="shots">
-          <figure><div class="ph"><span>Add screenshot</span><img src="images/lab5-1.png" alt="Lab 5 screenshot: screen showing posts saved in the Room database" loading="lazy" onerror="this.remove()"></div><figcaption>Lab 5 · screen 1</figcaption></figure>
-          <figure><div class="ph"><span>Add screenshot</span><img src="images/lab5-2.png" alt="Lab 5 screenshot: screen for adding a new post to the database" loading="lazy" onerror="this.remove()"></div><figcaption>Lab 5 · screen 2</figcaption></figure>
-        </div>
-        <div class="body">
-          <span class="tag">Lab 5</span>
-          <h3>Lab 5 — Room</h3>
-          <p>Persisting local data with the Room database.</p>
-          <p class="reflect">Room moves ShareHub's posts from memory into a database with an entity, a DAO, a database class and a repository. This means posts stay after the app is closed.</p>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- 3. PROJECT SUBMISSIONS -->
-<section id="projects" aria-labelledby="projects-h">
-  <div class="wrap">
-    <h2 id="projects-h"><span aria-hidden="true"></span> Projects</h2>
-    <p class="lead">Two apps that apply what I learned to real problems.</p>
-    <div class="grid" style="grid-template-columns:1fr">
-
-      <article class="card feature">
-        <div class="video"><iframe src="https://www.youtube.com/embed/xKcVIRUkIx8?si=LVAzZ03pVzXz8_QX" title="Project 1 (ShareHub) video status report" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-        <div class="body">
-          <span class="tag">Project 1 · Lab 4 + Working Features</span>
-          <h3>ShareHub</h3>
-          <p><strong>Problem:</strong> Food and useful items are thrown away while people nearby still need them, and there is no simple way for neighbours to share them. ShareHub lets people give, sell, lend or request items so they are reused.</p>
-          <ul class="cats" aria-label="ShareHub categories">
-            <li style="--c:var(--mint);--k:var(--mint-ink)">Free food</li>
-            <li style="--c:var(--blue);--k:var(--blue-ink)">Free non-food</li>
-            <li style="--c:var(--yellow);--k:var(--yellow-ink)">For sale</li>
-            <li style="--c:var(--lav);--k:var(--lav-ink)">Borrow</li>
-            <li style="--c:var(--peach);--k:var(--peach-ink)">Wanted</li>
-            <li style="--c:var(--grey);--k:var(--grey-ink)">Forum</li>
-          </ul>
-          <div class="shots three">
-            <figure><div class="ph"><span>Add screenshot</span><img src="images/project1-1.png" alt="ShareHub screenshot: Home screen with six category cards" loading="lazy" onerror="this.remove()"></div><figcaption>Home</figcaption></figure>
-            <figure><div class="ph"><span>Add screenshot</span><img src="images/project1-2.png" alt="ShareHub screenshot: post form for adding a new item" loading="lazy" onerror="this.remove()"></div><figcaption>Post form</figcaption></figure>
-            <figure><div class="ph"><span>Add screenshot</span><img src="images/project1-3.png" alt="ShareHub screenshot: category history page listing posts" loading="lazy" onerror="this.remove()"></div><figcaption>History</figcaption></figure>
-          </div>
-          <p class="flow-label">Six screens, plus a bottom sheet menu opened with the + button:</p>
-          <ol class="flow">
-            <li>Home</li><li>Choose type</li><li>Post form</li><li>Success</li><li>Category history</li><li>Post detail</li>
-          </ol>
-          <p class="reflect"><strong>Lessons learned:</strong> A post added in the form appears on Home and in the history page without extra code, because every screen reads the same ViewModel. I learned state hoisting: screens show data and report clicks, while the ViewModel keeps the data.</p>
-          <a class="btn" href="https://github.com/mickey-net/eportfolio/tree/main/project1" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
-        </div>
-      </article>
-    
-      <article class="card feature">
+      </div>
+    </section>
+    <section id="labs">
+      <h2>Lab submissions</h2>
+      <article class="card split">
         <div class="video">
-          <iframe src="https://www.youtube.com/embed/PROJECT-2-VIDEO-ID"
-            title="Project 2 (ShareHub) Video Stimulated Recall"
+          <iframe
+            src="https://www.youtube.com/embed/d5w_Jlda5Qo"
+            title="Lab 1 video"
             loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen></iframe>
+            allowfullscreen
+          >
+          </iframe>
         </div>
-        <div class="body">
-          <span class="tag">Project 2</span>
-          <h3>ShareHub</h3>
-
-          <ul class="cats" aria-label="ShareHub categories">
-          <li style="--c:var(--mint);--k:var(--mint-ink)">Free food</li>
-          <li style="--c:var(--blue);--k:var(--blue-ink)">Free non-food</li>
-          <li style="--c:var(--yellow);--k:var(--yellow-ink)">For sale</li>
-          <li style="--c:var(--lav);--k:var(--lav-ink)">Borrow</li>
-          <li style="--c:var(--peach);--k:var(--peach-ink)">Wanted</li>
-          <li style="--c:var(--grey);--k:var(--grey-ink)">Forum</li>
-        </ul>
-
-          <div class="shots three">
-            <figure><div class="ph"><span>Add screenshot</span><img src="images/project2-1.png" alt="ShareHub screenshot: Home screen with six category cards" loading="lazy" onerror="this.remove()"></div><figcaption>Home</figcaption></figure>
-            <figure><div class="ph"><span>Add screenshot</span><img src="images/project2-2.png" alt="ShareHub screenshot: post form for adding a new item" loading="lazy" onerror="this.remove()"></div><figcaption>Post form</figcaption></figure>
-            <figure><div class="ph"><span>Add screenshot</span><img src="images/project2-3.png" alt="ShareHub screenshot: category history page listing posts" loading="lazy" onerror="this.remove()"></div><figcaption>History</figcaption></figure>
+        <div>
+          <h3>Lab 1: UI</h3>
+          <h4>Reflection</h4>
+          <p class="note">
+            Through this lab, I learned how to build a static screen using Text, Image, Card, Row,
+            Column and Box. I also gained a better understanding of how layouts can be nested inside
+            each other. These basic concepts became the foundation for designing ShareHub’s Home
+            screen.
+          </p>
+        </div>
+        <div class="shots full">
+          <figure>
+            <div>
+              <span>Add screenshot<br />lab1-1.png</span>
+              <img
+                src="image/screenshots/lab1/lab1.png"
+                alt="Lab 1, screen 1"
+                onerror="this.remove()"
+              />
+            </div>
+            <figcaption>Lab 1, screen 1</figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="card split">
+        <div class="video">
+          <iframe
+            src="https://www.youtube.com/embed/S9CxOrEYKTU"
+            title="Lab 2 video"
+            loading="lazy"
+            allowfullscreen
+          >
+          </iframe>
+        </div>
+        <div>
+          <h3>Lab 2: Interaction</h3>
+          <h4>Reflection</h4>
+          <p class="note">
+            This lab teach me how to make the ShareHub interface interactive using remember and
+            mutableStateOf. I applied these concepts to handle user input in the location field and
+            update the UI when the Join Us button is clicked. This helped me understand how state
+            changes trigger recomposition in Jetpack Compose.
+          </p>
+        </div>
+        <div class="shots full">
+          <figure>
+            <div>
+              <span>Add screenshot<br />lab2-1.png</span>
+              <img
+                src="image/screenshots/lab2/lab2 - 1.png"
+                alt="Lab 2, screen 1"
+                onerror="this.remove()"
+              />
+            </div>
+            <figcaption>Lab 2, screen 1</figcaption>
+          </figure>
+          <figure>
+            <div>
+              <span>Add screenshot<br />lab2-2.png</span>
+              <img
+                src="image/screenshots/lab2/lab2 - 2.png"
+                alt="Lab 2, screen 2"
+                onerror="this.remove()"
+              />
+            </div>
+            <figcaption>Lab 2, screen 2</figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="card split">
+        <div class="video">
+          <iframe
+            src="https://www.youtube.com/embed/LQaRKgKhRFQ"
+            title="Lab 3 video"
+            loading="lazy"
+            allowfullscreen
+          >
+          </iframe>
+        </div>
+        <div>
+          <h3>Lab 3: Material Design</h3>
+          <h4>Reflection</h4>
+          <p class="note">
+            In this lab, I learned how to customise the app’s appearance using Material 3 theming,
+            including colours, typography and dark mode. I applied these concepts to ShareHub using
+            Poppins typography and pastel category colours with light and dark variations. This
+            helped me understand how consistent theming can improve the app’s overall appearance and
+            user experience.
+          </p>
+        </div>
+        <div class="shots full">
+          <figure>
+            <div>
+              <span>Add screenshot<br />lab3-1.png</span>
+              <img
+                src="image/screenshots/lab3/lab3-1.png"
+                alt="Lab 3, screen 1"
+                onerror="this.remove()"
+              />
+            </div>
+            <figcaption>Lab 3, screen 1</figcaption>
+          </figure>
+          <figure>
+            <div>
+              <span>Add screenshot<br />lab3-2.png</span>
+              <img
+                src="image/screenshots/lab3/lab3-2.png"
+                alt="Lab 3, screen 2"
+                onerror="this.remove()"
+              />
+            </div>
+            <figcaption>Lab 3, screen 2</figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="card split">
+        <div class="video">
+          <iframe
+            src="https://www.youtube.com/embed/INKe_vhdF1k"
+            title="Lab 4 video"
+            loading="lazy"
+            allowfullscreen
+          >
+          </iframe>
+        </div>
+        <div>
+          <h3>Lab 4: Navigation</h3>
+          <h4>Reflection</h4>
+          <p class="note">
+            Working on this lab helped me understand how Navigation Compose connects multiple
+            screens and how ViewModel manages shared UI data. I applied these concepts in ShareHub
+            to allow users to navigate between screens while maintaining relevant data. It also gave
+            me a better understanding of how navigation and data management work together in an
+            Android application.
+          </p>
+        </div>
+        <div class="shots full">
+          <figure>
+            <div>
+              <span>Add screenshot<br />lab4-1.png</span>
+              <img
+                src="image/screenshots/lab4/lab4-1.png"
+                alt="Lab 4, screen 1"
+                onerror="this.remove()"
+              />
+            </div>
+            <figcaption>Lab 4, screen 1</figcaption>
+          </figure>
+          <figure>
+            <div>
+              <span>Add screenshot<br />lab4-2.png</span>
+              <img
+                src="image/screenshots/lab4/lab4-2.png"
+                alt="Lab 4, screen 2"
+                onerror="this.remove()"
+              />
+            </div>
+            <figcaption>Lab 4, screen 2</figcaption>
+          </figure>
+          <figure>
+            <div>
+              <span>Add screenshot<br />lab4-3.png</span>
+              <img
+                src="image/screenshots/lab4/lab4-3.png"
+                alt="Lab 4, screen 3"
+                onerror="this.remove()"
+              />
+            </div>
+            <figcaption>Lab 4, screen 3</figcaption>
+          </figure>
+          <figure>
+            <div>
+              <span>Add screenshot<br />lab4-4.png</span>
+              <img
+                src="image/screenshots/lab4/lab4-4.png"
+                alt="Lab 4, screen 4"
+                onerror="this.remove()"
+              />
+            </div>
+            <figcaption>Lab 4, screen 4</figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="card split">
+        <div class="video">
+          <iframe
+            src="https://www.youtube.com/embed/ugy_twktKaE"
+            title="Lab 5 video"
+            loading="lazy"
+            allowfullscreen
+          >
+          </iframe>
+        </div>
+        <div>
+          <h3>Lab 5: Room</h3>
+          <h4>Reflection</h4>
+          <p class="note">
+            Implementing Room Database helped me understand how data can be stored locally and
+            remain available even after the app is closed. I learned how Entity, DAO, Database and
+            Repository work together to manage ShareHub’s listings. This also helped me understand
+            how Room connects with ViewModel to retrieve and display stored data.
+          </p>
+        </div>
+        <div class="shots full">
+          <figure>
+            <div>
+              <span>Add screenshot<br />lab5-1.png</span>
+              <img
+                src="image/screenshots/lab5/lab4-1.png"
+                alt="Lab 5, screen 1"
+                onerror="this.remove()"
+              />
+            </div>
+            <figcaption>Lab 5, screen 1</figcaption>
+          </figure>
+          <figure>
+            <div>
+              <span>Add screenshot<br />lab5-2.png</span>
+              <img
+                src="image/screenshots/lab5/lab4-2.png"
+                alt="Lab 5, screen 2"
+                onerror="this.remove()"
+              />
+            </div>
+            <figcaption>Lab 5, screen 2</figcaption>
+          </figure>
+          <figure>
+            <div>
+              <span>Add screenshot<br />lab5-3.png</span>
+              <img
+                src="image/screenshots/lab5/lab4-3.png"
+                alt="Lab 5, screen 3"
+                onerror="this.remove()"
+              />
+            </div>
+            <figcaption>Lab 5, screen 3</figcaption>
+          </figure>
+          <figure>
+            <div>
+              <span>Add screenshot<br />lab5-4.png</span>
+              <img
+                src="image/screenshots/lab5/lab4-4.png"
+                alt="Lab 5, screen 4"
+                onerror="this.remove()"
+              />
+            </div>
+            <figcaption>Lab 5, screen 4</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+    <section id="projects">
+      <h2>Project submissions</h2>
+      <article class="card split">
+        <div class="video">
+          <iframe
+            src="https://www.youtube.com/embed/xKcVIRUkIx8"
+            title="Project 1 video status report"
+            loading="lazy"
+            allowfullscreen
+          >
+          </iframe>
+        </div>
+        <div>
+          <h3>Project 1: Complete Mobile Application</h3>
+          <h4>Problem Statement</h4>
+          <p>
+            SDG 12 encourages responsible consumption and waste reduction. However, many food and
+            household items are discarded or left unused even though they could still benefit
+            others. To address this issue, Project 1 focuses on developing ShareHub, a mobile
+            application that allows users to share, sell and borrow items within their community. By
+            applying Jetpack Compose, Navigation and ViewModel, the app provides a simple way to
+            connect people and encourage resource sharing.
+          </p>
+          <h4>Working Features</h4>
+          <div class="boxes">
+            <span>Home</span><span>Choose type</span><span>Post form</span><span>Success</span
+            ><span>Category history</span><span>Post detail</span>
           </div>
-
-        <p class="flow-label">Expanded application screens:</p>
-          <ol class="flow">
-          <li>Login & Register</li>
-          <li>Home</li>
-          <li>Post Form</li>
-          <li>Category Listings</li>
-          <li>Post Detail</li>
-          <li>Search</li>
-          <li>Chat</li>
-          <li>Notifications</li>
-          <li>Profile</li>
-          </ol>
-
-          <p><strong>Technical Integration:</strong>
-          Room Database (Local Persistence), Firebase Firestore (Cloud Integration),
-          Retrofit with Nominatim REST API (External Data), and GPS Location
-          (Hardware Sensor). Haversine Formula is used to calculate distances
-          and sort nearby listings.</p>
-
-          <p class="reflect"><strong>Lessons learned:</strong>
-          I learned to integrate local and cloud databases, retrieve external
-          API data using Retrofit, and access GPS coordinates for
-          location-based features. This project improved my understanding
-          of data synchronization, ViewModel state management and mobile
-          hardware integration.</p>
-
-        <a class="btn" href="https://github.com/mickey-net/eportfolio/tree/main/project2"
-      target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+          <h4>Lesson Learned</h4>
+          <p class="note">
+            A post added in the form appears on Home and in the history page without extra code,
+            because every screen reads the same ViewModel. I learned state hoisting: screens display
+            data and report user actions, while the ViewModel manages the data. This allows ShareHub
+            to make item sharing easier by helping users post and discover available resources
+            within their community, supporting the goal of reducing waste.
+          </p>
+          <a
+            class="btn"
+            href="https://github.com/mickey-net/eportfolio/tree/main/project1"
+            target="_blank"
+            rel="noopener"
+            >View GitHub repo</a
+          >
+        </div>
+        <div class="shots full">
+          <figure>
+            <div>
+              <span>Add screenshot<br />project1-1.png</span>
+              <img src="image/screenshots/project/p1-1.png" alt="Home" onerror="this.remove()" />
+            </div>
+            <figcaption>Home</figcaption>
+          </figure>
+          <figure>
+            <div>
+              <span>Add screenshot<br />project1-2.png</span>
+              <img
+                src="image/screenshots/project/p1-2.png"
+                alt="Post form"
+                onerror="this.remove()"
+              />
+            </div>
+            <figcaption>Post form</figcaption>
+          </figure>
+          <figure>
+            <div>
+              <span>Add screenshot<br />project1-3.png</span>
+              <img src="image/screenshots/project/p1-3.png" alt="History" onerror="this.remove()" />
+            </div>
+            <figcaption>History</figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="card split">
+       <div class="video">
+          <iframe
+            src="https://www.youtube.com/embed/HrHG2Ulh_b0?si=mGJXHTn89Qz_RPid"
+            title="Project 1 video status report"
+            loading="lazy"
+            allowfullscreen
+          >
+          </iframe>
+        </div>
+        <div>
+          <h3>Project 2: Connected App</h3>
+          <h4>Problem Statement</h4>
+          <p>
+            Neighbours need to find shared items that are close to them and see up-to-date posts, so
+            that items are collected before they go to waste.
+          </p>
+          <h4>Technical Integration</h4>
+          <div class="boxes">
+            <span><b>Room</b>Local storage</span><span><b>Firestore</b>Cloud</span
+            ><span><b>Retrofit</b>Nominatim API</span><span><b>GPS</b>Sensor</span
+            ><span><b>Haversine</b>Sort by distance</span>
+          </div>
+          <h4>Lesson Learned</h4>
+          <p class="note">
+            I learned to combine local and cloud databases, get API data with Retrofit and read GPS
+            coordinates. This improved my understanding of data synchronisation, ViewModel state and
+            mobile hardware.
+          </p>
+          <a
+            class="btn"
+            href="https://github.com/mickey-net/eportfolio/tree/main/project2"
+            target="_blank"
+            rel="noopener"
+            >View GitHub repo</a
+          >
+        </div>
+        <div class="shots full">
+          <figure>
+            <div>
+              <span>Add screenshot<br />project2-1.png</span>
+              <img src="image/screenshots/fullProject/HomePage.png" alt="Home" onerror="this.remove()" />
+            </div>
+            <figcaption>Home</figcaption>
+          </figure>
+          <figure>
+            <div>
+              <span>Add screenshot<br />project2-2.png</span>
+              <img src="image/screenshots/fullProject/postform.png" alt="Post form" onerror="this.remove()" />
+            </div>
+            <figcaption>Post form</figcaption>
+          </figure>
+          <figure>
+            <div>
+              <span>Add screenshot<br />project2-3.png</span>
+              <img src="image/screenshots/fullProject/chat.png" alt="History" onerror="this.remove()" />
+            </div>
+            <figcaption>History</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+    <section id="screens">
+      <h2>Full app screens</h2>
+      <div class="deck">
+        <figure tabindex="0">
+          <b>01</b>
+          <figcaption>Login</figcaption>
+          <div>
+            <span>Add screenshot<br />screen-1.png</span
+            ><img src="image/screenshots/fullProject/Login.png" alt="Login screen" onerror="this.remove()" />
+          </div>
+          <p>Sign in to your ShareHub account.</p>
+        </figure>
+        <figure tabindex="0">
+          <b>02</b>
+          <figcaption>Register</figcaption>
+          <div>
+            <span>Add screenshot<br />screen-2.png</span
+            ><img src="image/screenshots/fullProject/Register.png" alt="Register screen" onerror="this.remove()" />
+          </div>
+          <p>Create a new account.</p>
+        </figure>
+        <figure tabindex="0">
+          <b>03</b>
+          <figcaption>Home</figcaption>
+          <div>
+            <span>Add screenshot<br />screen-3.png</span
+            ><img src="image/screenshots/fullProject/HomePage.png" alt="Home screen" onerror="this.remove()" />
+          </div>
+          <p>Browse the sharing categories.</p>
+        </figure>
+        <figure tabindex="0">
+          <b>04</b>
+          <figcaption>Post form</figcaption>
+          <div>
+            <span>Add screenshot<br />screen-4.png</span
+            ><img src="image/screenshots/fullProject/postform.png" alt="Post form screen" onerror="this.remove()" />
+          </div>
+          <p>Share a food or item.</p>
+        </figure>
+        <figure tabindex="0">
+          <b>05</b>
+          <figcaption>Category listings</figcaption>
+          <div>
+            <span>Add screenshot<br />screen-5.png</span
+            ><img
+              src="image/screenshots/fullProject/categoryListing.png"
+              alt="Category listings screen"
+              onerror="this.remove()"
+            />
+          </div>
+          <p>See posts, nearest first.</p>
+        </figure>
+        <figure tabindex="0">
+          <b>06</b>
+          <figcaption>Post detail</figcaption>
+          <div>
+            <span>Add screenshot<br />screen-6.png</span
+            ><img src="image/screenshots/fullProject/postDetail.png" alt="Post detail screen" onerror="this.remove()" />
+          </div>
+          <p>View the item’s details.</p>
+        </figure>
+        <figure tabindex="0">
+          <b>07</b>
+          <figcaption>Search</figcaption>
+          <div>
+            <span>Add screenshot<br />screen-7.png</span
+            ><img src="image/screenshots/fullProject/search.png" alt="Search screen" onerror="this.remove()" />
+          </div>
+          <p>Find what you need.</p>
+        </figure>
+        <figure tabindex="0">
+          <b>08</b>
+          <figcaption>Chat</figcaption>
+          <div>
+            <span>Add screenshot<br />screen-8.png</span
+            ><img src="image/screenshots/fullProject/chat.png" alt="Chat screen" onerror="this.remove()" />
+          </div>
+          <p>Talk with your neighbours.</p>
+        </figure>
+        <figure tabindex="0">
+          <b>09</b>
+          <figcaption>Notifications</figcaption>
+          <div>
+            <span>Add screenshot<br />screen-9.png</span
+            ><img src="image/screenshots/fullProject/notification.png" alt="Notifications screen" onerror="this.remove()" />
+          </div>
+          <p>Keep up with updates.</p>
+        </figure>
+        <figure tabindex="0">
+          <b>10</b>
+          <figcaption>Profile</figcaption>
+          <div>
+            <span>Add screenshot<br />screen-10.png</span
+            ><img src="image/screenshots/fullProject/profile.png" alt="Profile screen" onerror="this.remove()" />
+          </div>
+          <p>Manage your account.</p>
+        </figure>
       </div>
-    </article>
-
-
+      <div class="slide">
+        <button
+          type="button"
+          aria-label="Slide left"
+          onclick="document.querySelector('.deck').scrollBy({left:-480,behavior:'smooth'})"
+        >
+          ‹
+        </button>
+        <button
+          type="button"
+          aria-label="Slide right"
+          onclick="document.querySelector('.deck').scrollBy({left:480,behavior:'smooth'})"
+        >
+          ›
+        </button>
+      </div>
+    </section>
+    <div class="band" id="reflection">
+      <section>
+        <h2>Reflection and learning journey</h2>
+        <div class="card">
+          <h3>My growth</h3>
+          <ol class="growth">
+            <li><b>Lab 1</b>Static UI</li>
+            <li><b>Lab 2</b>State</li>
+            <li><b>Lab 3</b>Material 3</li>
+            <li><b>Lab 4</b>Navigation</li>
+            <li><b>Lab 5</b>Room</li>
+            <li><b>Project 1</b>View Model Integration</li>
+            <li><b>Project 2</b>Cloud, API, GPS</li>
+          </ol>
+          <h3>Challenges</h3>
+          <p>My biggest challenge was Firebase integration in Project 2. I struggled to synchronise data between Firestore and the local Room database, especially when 
+              making sure that changes in the cloud were reflected in the app. Troubleshooting data synchronisation and 
+              real-time updates helped me better understand how local and cloud databases work together.</p>
+          <h3>SDG impact</h3>
+          <p>
+            SDG 12 inspired me to see how technology can contribute to a more sustainable future. ShareHub transforms everyday sharing into an opportunity to reduce unnecessary waste, 
+            extend the usefulness of resources and build a more resource-conscious community. 
+            It demonstrates how a simple mobile application can turn individual actions into collective environmental responsibility.
+          </p>
+        </div>
+      </section>
     </div>
-  </div>
-</section>
-
-<!-- 4. REFLECTION & LEARNING JOURNEY -->
-<section id="reflection" aria-labelledby="reflection-h">
-  <div class="wrap">
-    <h2 id="reflection-h"><span aria-hidden="true"></span> Reflection &amp; Learning Journey</h2>
-    <div class="panel" style="margin-top:24px">
-      <h3>My growth</h3>
-      <p>I started with a static screen, then added state, a Material 3 theme, navigation and a shared ViewModel. Next, Room will let ShareHub keep its data after the app closes.</p>
-      <h3>Challenges</h3>
-      <p>The hardest part was understanding how callbacks and state move between screens, and I solved it by tracing one action, like pressing the + button, through the code.</p>
-      <h3>SDG impact</h3>
-      <!-- Edit this so it is in your own words -->
-      <p>Choosing a clear problem (SDG 12) helped me decide which features really mattered. ShareHub shows how a simple app can help neighbours reuse food and items instead of wasting them.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 5. SKILLS & TECH STACK -->
-<section id="skills" aria-labelledby="skills-h">
-  <div class="wrap">
-    <h2 id="skills-h"><span aria-hidden="true"></span> Skills &amp; Tech Stack</h2>
-    <!-- Add more skills as you learn them, one <li> per skill -->
-    <ul class="chips" style="margin-top:24px">
-      <li>Kotlin</li><li>Jetpack Compose</li><li>Material Design 3</li><li>Navigation Compose</li><li>ViewModel &amp; StateFlow</li><li>Room</li><li>Android Studio</li>
-    </ul>
-  </div>
-</section>
-
-<!-- 6. RESOURCES & REFERENCES -->
-<section id="resources" aria-labelledby="resources-h">
-  <div class="wrap">
-    <h2 id="resources-h"><span aria-hidden="true"></span> Resources</h2>
-    <div class="panel" style="margin-top:24px">
-      <h3>APIs &amp; Libraries</h3>
-      <ul>
-        <li>Jetpack Compose and Material 3 (androidx.compose.material3)</li>
-        <li>Navigation Compose (androidx.navigation)</li>
-        <li>ViewModel, StateFlow and Kotlin Coroutines (androidx.lifecycle, kotlinx.coroutines)</li>
-        <li>Room (androidx.room), used in Lab 5</li>
-        <li>Poppins typeface (Google Fonts)</li>
+    <section id="skills">
+      <h2>Skills and tech stack</h2>
+      <ul class="chips">
+        <li>Kotlin</li>
+        <li>Jetpack Compose</li>
+        <li>Material Design 3</li>
+        <li>Navigation Compose</li>
+        <li>ViewModel and StateFlow</li>
+        <li>Room</li>
+        <li>Firebase Firestore</li>
+        <li>Retrofit</li>
+        <li>GPS location</li>
+        <li>Android Studio</li>
       </ul>
-      <h3>Acknowledgement of AI Assistance</h3>
-      <p>I used Claude, an AI assistant by Anthropic, to help me debug the ShareHub code, to gain more information about concepts such as state, navigation and ViewModel. I ran and tested the app myself, studied the code, and checked the explanations so that I can explain how it works.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 7. LAB & PROJECT FOLDER / GITHUB LINK -->
-<section id="repository" aria-labelledby="repository-h">
-  <div class="wrap">
-    <h2 id="repository-h"><span aria-hidden="true"></span> Lab &amp; Project Repository</h2>
-    <p class="lead">All my source code is on GitHub.</p>
-    <div class="repo-links">
-      <!-- Replace each YOUR-USERNAME link with your real GitHub link -->
-      <a class="btn" href="https://github.com/mickey-net/eportfolio/tree/main/labs" target="_blank" rel="noopener noreferrer">Lab folder (Labs 1–5)</a>
-      <a class="btn" href="https://github.com/mickey-net/eportfolio/tree/main/project1" target="_blank" rel="noopener noreferrer">Project 1: ShareHub</a>
-      <a class="btn" href="https://github.com/mickey-net/eportfolio/tree/main/project2" target="_blank" rel="noopener noreferrer">Project 2: ShareHub</a>
-    </div>
-  </div>
-</section>
-</main>
-
-<footer>
-  <p>© <span id="yr">2026</span> Nurain Umairah · Matric No: A212603</p>
-  <p>Made with <span aria-hidden="true"></span> for SDG 12: Responsible Consumption and Production</p>
-</footer>
-
-<script>
-document.getElementById('yr').textContent = new Date().getFullYear();
-
-// Until a real YouTube ID replaces VIDEO_ID_HERE, show a neat placeholder instead of a broken player.
-document.querySelectorAll('.video iframe').forEach(function (frame) {
-  if ((frame.getAttribute('src') || '').indexOf('VIDEO_ID_HERE') !== -1) {
-    var ph = document.createElement('div');
-    ph.className = 'video-ph';
-    ph.innerHTML = '<span aria-hidden="true">▶</span><p>Video coming soon</p>';
-    frame.replaceWith(ph);
-  }
-});
-
-// Fade each section in once as it scrolls into view.
-var blocks = document.querySelectorAll('section .wrap');
-if ('IntersectionObserver' in window) {
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.06 });
-  blocks.forEach(function (b) { b.classList.add('reveal'); io.observe(b); });
+    </section>
+    <section id="resources">
+      <h2>Resources and references</h2>
+      <div class="card">
+        <h3>APIs and libraries</h3>
+        <div class="boxes refs">
+          <a href="https://developer.android.com/compose" target="_blank" rel="noopener"
+            ><span><b>Jetpack Compose ↗</b>UI toolkit</span></a
+          ><a
+            href="https://developer.android.com/develop/ui/compose/designsystems/material3"
+            target="_blank"
+            rel="noopener"
+            ><span><b>Material 3 ↗</b>Theming</span></a
+          ><a
+            href="https://developer.android.com/develop/ui/compose/navigation"
+            target="_blank"
+            rel="noopener"
+            ><span><b>Navigation ↗</b>Navigation Compose</span></a
+          ><a
+            href="https://developer.android.com/topic/libraries/architecture/viewmodel"
+            target="_blank"
+            rel="noopener"
+            ><span><b>ViewModel ↗</b>UI state</span></a
+          ><a
+            href="https://developer.android.com/training/data-storage/room"
+            target="_blank"
+            rel="noopener"
+            ><span><b>Room ↗</b>Local database</span></a
+          ><a href="https://firebase.google.com/docs/firestore" target="_blank" rel="noopener"
+            ><span><b>Firestore ↗</b>Cloud database</span></a
+          ><a href="https://square.github.io/retrofit/" target="_blank" rel="noopener"
+            ><span><b>Retrofit ↗</b>API client</span></a
+          ><a
+            href="https://nominatim.org/release-docs/latest/api/Overview/"
+            target="_blank"
+            rel="noopener"
+            ><span><b>Nominatim ↗</b>OpenStreetMap API</span></a
+          ><a href="https://fonts.google.com/" target="_blank" rel="noopener"
+            ><span><b>Google Fonts ↗</b>Typefaces</span></a
+          ><a href="https://sdgs.un.org/goals/goal12" target="_blank" rel="noopener"
+            ><span><b>SDG 12 ↗</b>United Nations</span></a
+          >
+        </div>
+        <h3>AI assistance</h3>
+        <p>
+          I used Claude, an AI assistant by Anthropic, to help me debug the ShareHub code and to
+          learn more about concepts such as state, navigation and ViewModel. I ran and tested the
+          app myself, studied the code, and checked the explanations so that I can explain how it
+          works.
+        </p>
+      </div>
+    </section>
+    <section id="repo" style="text-align: center">
+      <h2>Lab and project repository</h2>
+      <a
+        class="btn"
+        href="https://github.com/mickey-net/eportfolio/tree/main/labs"
+        target="_blank"
+        rel="noopener"
+        >Lab folder</a
+      >
+      <a
+        class="btn"
+        href="https://github.com/mickey-net/eportfolio/tree/main/project1"
+        target="_blank"
+        rel="noopener"
+        >Project 1</a
+      >
+      <a
+        class="btn"
+        href="https://github.com/mickey-net/eportfolio/tree/main/project2"
+        target="_blank"
+        rel="noopener"
+        >Project 2</a
+      >
+    </section>
+    <footer>
+      <b>ShareHub</b>
+      <br />Nurain Umairah, A212603.
+    </footer>
+    <script>
+      const links = [...document.querySelectorAll("nav a:not(.logo)")];
+      const parts = links.map((a) => document.querySelector(a.getAttribute("href")));
+      function mark() {
+        let now = -1;
+        parts.forEach((s, i) => {
+          if (s && s.getBoundingClientRect().top <= 160) now = i;
+        });
+        if (innerHeight + scrollY >= document.body.scrollHeight - 4) now = links.length - 1;
+        links.forEach((a, i) => a.classList.toggle("on", i === now));
+      }
+      addEventListener("scroll", mark, { passive: true });
+      mark();
+    </script>
+  <script>
+const flow=document.querySelector('.growth');
+if(flow&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  flow.classList.add('wait');
+  new IntersectionObserver(([e])=>{
+    flow.classList.toggle('go',e.isIntersecting);
+    flow.classList.toggle('wait',!e.isIntersecting);
+  },{threshold:.6}).observe(flow);
 }
 </script>
 </body>
