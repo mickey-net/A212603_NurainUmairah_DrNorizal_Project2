@@ -2,7 +2,11 @@
 
 **Share more, waste less.**
 
-Student e-Portfolio for Mobile Application Programming (TTTM2213), featuring ShareHub, an Android app that helps neighbours share food and items.
+Student e-Portfolio for Mobile Application Programming (TTTM2213), featuring ShareHub, ShareHub is an Android app that helps neighbours share food and useful items instead of throwing them away. Users can post items, find listings near them and chat with the owner. It is built with Kotlin and Jetpack Compose, stores data locally with Room and syncs it through Firebase.
+
+## SDG theme
+ 
+**SDG 12: Responsible Consumption and Production.** ShareHub supports food waste reduction (Target 12.3) and waste reduction through reuse (Target 12.5).
 
 ## Student
 
@@ -10,10 +14,6 @@ Student e-Portfolio for Mobile Application Programming (TTTM2213), featuring Sha
 - **Matric No:** A212603
 - **Programme:** Software Technology (Computer Science)
 - **Instructor:** Dr Norizal
-
-## SDG 12: Responsible Consumption and Production
-
-ShareHub encourages people to give away, sell, lend and reuse things instead of wasting them.
 
 ## Labs
 
