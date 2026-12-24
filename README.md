@@ -50,4 +50,9 @@ Kotlin, Jetpack Compose, Material Design 3, Navigation Compose, ViewModel and St
 
 ## AI assistance
 
-AI tools were used to explain concepts, troubleshoot errors and help implement parts of ShareHub. The code was reviewed, tested and studied by the author.
+I used AI tools to help me understand programming concepts, troubleshoot errors and improve the 
+          ShareHub implementation. They also helped me explore topics such as state management, navigation, 
+          ViewModel and Firebase integration. All AI-assisted code and explanations were carefully reviewed, 
+          tested and verified against official documentation and reliable technical resources. I also took the 
+          time to study and test the implementation myself to ensure that I understand how each component works 
+          and can confidently explain my code.
