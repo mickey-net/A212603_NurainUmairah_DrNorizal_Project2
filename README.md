@@ -1,1 +1,53 @@
-# .github.io-eportfolio
+# ShareHub e-Portfolio
+
+**Share more, waste less.**
+
+Student e-Portfolio for Mobile Application Programming (TTTM2213), featuring ShareHub, an Android app that helps neighbours share food and items.
+
+## Student
+
+- **Name:** Nurain Umairah Binti Abdul Kadir
+- **Matric No:** A212603
+- **Programme:** Software Technology (Computer Science)
+- **Instructor:** Dr Norizal
+
+## SDG 12: Responsible Consumption and Production
+
+ShareHub encourages people to give away, sell, lend and reuse things instead of wasting them.
+
+## Labs
+
+| Lab | Topic | Video |
+|---|---|---|
+| 1 | UI | [Watch](https://youtu.be/d5w_Jlda5Qo) |
+| 2 | Interaction | [Watch](https://youtu.be/S9CxOrEYKTU) |
+| 3 | Material Design | [Watch](https://youtu.be/LQaRKgKhRFQ) |
+| 4 | Navigation | [Watch](https://youtu.be/INKe_vhdF1k) |
+| 5 | Room | [Watch](https://youtu.be/ugy_twktKaE) |
+
+Source code: [labs](https://github.com/mickey-net/eportfolio/tree/main/labs)
+
+## Projects
+
+| Project | Summary | Video | Code |
+|---|---|---|---|
+| 1: Complete Mobile Application | Jetpack Compose, Navigation and ViewModel | [Watch](https://youtu.be/xKcVIRUkIx8) | [project1](https://github.com/mickey-net/eportfolio/tree/main/project1) |
+| 2: Connected App | Room, Firestore, Nominatim API, GPS and chat | [Watch](https://youtu.be/HrHG2Ulh_b0) | [project2](https://github.com/mickey-net/eportfolio/tree/main/project2) |
+
+## App screens
+
+Login, Register, Home, Post form, Category listings, Post detail, Search, Chat, Notifications and Profile.
+
+## Tech stack
+
+Kotlin, Jetpack Compose, Material Design 3, Navigation Compose, ViewModel and StateFlow, Room, Firebase Authentication, Cloud Firestore, Retrofit, GPS location, Android Studio.
+
+## View the portfolio
+
+1. Download or clone this repository.
+2. Keep `index.html` and the `image/` folder together.
+3. Open `index.html` in a web browser. An internet connection is needed for the videos and fonts.
+
+## AI assistance
+
+AI tools were used to explain concepts, troubleshoot errors and help implement parts of ShareHub. The code was reviewed, tested and studied by the author.
