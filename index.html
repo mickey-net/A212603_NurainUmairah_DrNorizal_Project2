@@ -767,6 +767,17 @@
 @keyframes draw{from{width:0}to{width:100%}}
 .boxes.refs{grid-template-columns:repeat(5,1fr)}
 @media(max-width:720px){.boxes.refs{grid-template-columns:repeat(2,1fr)}}
+
+/* fix: flow lab/projek sebaris, intro & learning goals ke tengah */
+@media (min-width: 721px) {
+  .growth {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  header .profile {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 700px;
+  }
+}
 </style>
   </head>
   <body>
@@ -1352,7 +1363,7 @@
     <div class="band" id="reflection">
       <section>
         <h2>Reflection and learning journey</h2>
-        <div class="card split">
+        <div class="card">
           <h3>My growth</h3>
           <ol class="growth">
             <li><b>Lab 1</b>Static UI</li>
